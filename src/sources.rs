@@ -51,12 +51,22 @@ impl Paths {
             .filter(|v| !v.is_empty())
             .map(PathBuf::from)
             .unwrap_or_else(|| data_home.join("opencode-unlimited"));
-        Self::new(home, data_home, openhop_home)
+        let scripts_dir = resolve_scripts_dir(&openhop_home);
+        Self::with_scripts_dir(home, data_home, openhop_home, scripts_dir)
     }
 
     pub fn new(home: PathBuf, xdg_data_home: PathBuf, openhop_home: PathBuf) -> Self {
-        let guard_dir = openhop_home.join("guard");
         let scripts_dir = openhop_home.join("scripts");
+        Self::with_scripts_dir(home, xdg_data_home, openhop_home, scripts_dir)
+    }
+
+    fn with_scripts_dir(
+        home: PathBuf,
+        xdg_data_home: PathBuf,
+        openhop_home: PathBuf,
+        scripts_dir: PathBuf,
+    ) -> Self {
+        let guard_dir = openhop_home.join("guard");
         Self {
             state_file: guard_dir.join("state.json"),
             guard_log: guard_dir.join("guard.log"),
@@ -71,6 +81,25 @@ impl Paths {
             home,
         }
     }
+}
+
+/// Cari folder skrip backend: pakai folder data pengguna, lalu folder sistem
+/// yang dipasang paket .deb.
+fn resolve_scripts_dir(openhop_home: &Path) -> PathBuf {
+    let user_scripts = openhop_home.join("scripts");
+    if user_scripts.join("doctor.sh").exists() || user_scripts.join("zen-hop.sh").exists() {
+        return user_scripts;
+    }
+    for candidate in [
+        "/usr/lib/opencode-unlimited/scripts",
+        "/usr/local/lib/opencode-unlimited/scripts",
+    ] {
+        let dir = PathBuf::from(candidate);
+        if dir.join("doctor.sh").exists() || dir.join("zen-hop.sh").exists() {
+            return dir;
+        }
+    }
+    user_scripts
 }
 
 /// Hapus kode escape ANSI (warna) dari keluaran perintah.

@@ -1,0 +1,12 @@
+[Unit]
+Description=openhop — zen guard (wall watcher, auto /64 rotation)
+After=network-online.target
+
+[Service]
+Environment=OUC_KEEPER_UNIT=opencode-unlimited-keeper
+ExecStart=/usr/lib/opencode-unlimited/scripts/zen-guard.sh
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target

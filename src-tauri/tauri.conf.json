@@ -42,8 +42,8 @@
     "publisher": "openhop <openhop@localhost>",
     "copyright": "Copyright (c) 2026 openhop",
     "category": "Utility",
-    "shortDescription": "Kontrol openhop dan Cloudflare WARP",
-    "longDescription": "Aplikasi desktop Linux untuk mengontrol openhop, Cloudflare WARP, Tor, dan proxy kustom melalui satu proxy lokal fail-closed.\n\nFitur utama: status kesehatan, IP aktif, mode koneksi, pemeriksaan doctor, log guard dan OpenCode, pengaturan tema dan bahasa, serta keluar penuh yang menghentikan proxy lokal.",
+    "shortDescription": "Backend dan Control Center openhop untuk Linux",
+    "longDescription": "Paket Linux openhop yang memuat backend openhop (skrip doctor, hop, guard, keeper, lane, dan unit systemd) serta openhop Control Center berbasis Tauri v2.\n\nControl Center menyediakan status kesehatan, IP aktif, mode koneksi WARP/Tor/kustom, pemeriksaan doctor, log guard dan OpenCode, pengaturan tema dan bahasa, serta keluar penuh yang menghentikan proxy lokal.",
     "icon": [
       "../assets/openhop-control-center.png"
     ],

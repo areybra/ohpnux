@@ -1,0 +1,12 @@
+[Unit]
+Description=openhop — warp keeper (tunnel enforce + kill-switch)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/lib/opencode-unlimited/scripts/warp-keeper.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

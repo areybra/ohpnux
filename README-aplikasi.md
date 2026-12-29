@@ -1,8 +1,8 @@
 # openhop Control Center
 
-Aplikasi desktop Linux berbasis Tauri v2 untuk mengontrol openhop. Backend ditulis dengan Rust. Frontend ditulis dengan HTML, CSS, dan JavaScript. Frontend tertanam di binary dan juga dipasang di `/usr/lib/openhop-control-center/frontend`.
+Aplikasi desktop Linux berbasis Tauri v2 untuk mengontrol openhop. Backend Control Center ditulis dengan Rust. Frontend ditulis dengan HTML, CSS, dan JavaScript. Frontend tertanam di binary dan juga dipasang di `/usr/lib/openhop-control-center/frontend`.
 
-Panduan pemasangan openhop lengkap untuk Linux tersedia di [README.md](README.md).
+Repo ini juga memuat backend openhop Linux di folder `backend/`. Satu installer `./install.sh` memasang backend openhop dan Control Center sekaligus. Panduan pemasangan lengkap tersedia di [README.md](README.md).
 
 ## Fitur
 
@@ -22,7 +22,7 @@ Panduan pemasangan openhop lengkap untuk Linux tersedia di [README.md](README.md
 ## Prasyarat
 
 - Linux dengan Wayland atau X11 dan systemd.
-- openhop backend sudah terpasang untuk data dan perintah nyata. Lihat [README.md](README.md).
+- Backend openhop dari repo ini. Pasang dengan `./install.sh`.
 - `libwebkit2gtk-4.1-0` dan `libgtk-3-0` untuk menjalankan paket `.deb`.
 - `pkexec` dan agen Polkit untuk aksi root.
 - Terminal yang didukung, misalnya `xdg-terminal-exec` atau terminal yang dikenal aplikasi.
@@ -39,13 +39,19 @@ sudo apt-get install -y build-essential curl wget file pkg-config \
 
 ## Paket .deb (amd64)
 
-Paket `.deb` memasang backend dan frontend secara penuh. Isi paket:
+Paket `.deb` memuat backend openhop, unit systemd, dan Control Center. Isi paket:
 
 | Path | Isi |
 |---|---|
-| `/usr/bin/openhop-control-center` | Binary backend Rust dengan frontend tertanam. |
+| `/usr/bin/openhop-control-center` | Binary backend Rust Control Center dengan frontend tertanam. |
 | `/usr/lib/openhop-control-center/frontend/` | Aset frontend hasil build Vite. |
-| `/usr/lib/openhop-control-center/gstreamer-1.0/` | Plugin aset Tauri. |
+| `/usr/lib/opencode-unlimited/scripts/` | Skrip backend openhop: doctor, keeper, guard, hop, dan lane. |
+| `/usr/lib/opencode-unlimited/install-backend.sh` | Helper setup backend. |
+| `/usr/bin/opencode-unlimited-doctor` | Symlink ke skrip doctor. |
+| `/usr/bin/opencode-unlimited-hop` | Symlink ke skrip hop. |
+| `/usr/bin/openhop-backend-setup` | Symlink ke helper setup backend. |
+| `/usr/lib/systemd/system/opencode-unlimited-keeper.service` | Unit systemd keeper. |
+| `/usr/lib/systemd/user/opencode-unlimited-guard.service` | Unit systemd pengguna guard. |
 | `/usr/share/applications/openhop-control-center.desktop` | Entri menu aplikasi. |
 | `/usr/share/icons/hicolor/256x256/apps/openhop-control-center.png` | Ikon aplikasi. |
 | `/usr/share/doc/openhop-control-center/changelog.gz` | Changelog paket. |
@@ -55,46 +61,32 @@ Langkah build dan pasang:
 1. Jalankan `./build-deb.sh`.
 2. Periksa paket dengan `dpkg-deb -I release/openhop-control-center_0.1.0_amd64.deb`.
 3. Pasang paket dengan `sudo apt install ./release/openhop-control-center_0.1.0_amd64.deb`.
-4. Jalankan aplikasi dengan `openhop-control-center`.
+4. Jalankan `openhop-backend-setup` sebagai pengguna biasa bila backend belum dikonfigurasi untuk pengguna ini.
+5. Jalankan aplikasi dengan `openhop-control-center`.
 
-Skrip `build-deb.sh` menjalankan `npm run build`, membangun binary Tauri rilis, lalu menyalin `.deb` ke `release/`. Skrip ini memakai `frontend/node_modules/.bin/tauri` bila tersedia. Jika tidak tersedia, skrip memakai `cargo tauri`.
+Skrip `build-deb.sh` menjalankan `npm run build`, membangun binary Tauri rilis, menambahkan file backend ke paket, memperbarui `md5sums`, lalu menyalin `.deb` ke `release/`.
 
-## Installer ARM (arm64 dan armhf)
+## Installer tunggal
 
-Skrip `install-arm.sh` mendukung dua arsitektur ARM:
-
-| Arsitektur | Nilai `uname -m` | Nama arsitektur Debian |
-|---|---|---|
-| ARM 64-bit | `aarch64`, `arm64` | `arm64` |
-| ARM 32-bit hard float | `armv7l`, `armv8l` | `armhf` |
-
-Skrip ini memakai paket `.deb` di `release/` bila paket untuk arsitektur tersebut sudah ada. Jika belum ada, skrip membangun aplikasi secara native di perangkat ARM, lalu memasang paket `.deb`.
-
-Langkah pemasangan sistem:
-
-1. Jalankan `./install-arm.sh`.
-2. Ikuti permintaan kata sandi `sudo` bila dependensi build perlu dipasang.
-3. Jalankan aplikasi dengan `openhop-control-center`.
-
-Pilihan lain:
+Jalankan `./install.sh` untuk memasang backend openhop dan Control Center sekaligus.
 
 | Perintah | Kegunaan |
 |---|---|
-| `./install-arm.sh --user` | Bangun binary lalu pasang ke `~/.local/bin` tanpa root. |
-| `./install-arm.sh --deb /path/paket.deb` | Pasang file `.deb` ARM yang sudah tersedia. |
-| `./install-arm.sh --help` | Tampilkan bantuan. |
+| `./install.sh` | Pasang backend dan Control Center sebagai paket sistem. |
+| `./install.sh --user` | Pasang Control Center ke `~/.local/bin`. Backend tetap dipasang. |
+| `./install.sh --deb /path/paket.deb` | Pasang file `.deb` yang sudah disiapkan. |
+| `./install.sh --help` | Tampilkan bantuan. |
 
-Peringatan: skrip ARM memasang dependensi build dengan `apt-get` dan Node.js 22 dari NodeSource bila Node.js versi lama. Periksa kebijakan jaringan dan paket sebelum menjalankannya di perangkat produksi.
+Installer mendukung `amd64`, `arm64`, dan `armhf`. Jika paket `.deb` untuk arsitektur tersebut belum ada, installer membangunnya secara native.
 
 ## Pemasangan lokal untuk pengguna
 
-Langkah pemasangan tanpa root:
+Langkah pemasangan tanpa paket sistem:
 
-1. Bangun binary rilis dengan `(cd src-tauri && ../frontend/node_modules/.bin/tauri build --no-bundle)`.
-2. Jalankan `./install.sh`.
-3. Jalankan `~/.local/bin/openhop-control-center`.
+1. Jalankan `./install.sh --user`.
+2. Jalankan `~/.local/bin/openhop-control-center`.
 
-Skrip `install.sh` menyalin binary ke `~/.local/bin`, ikon ke `~/.local/share/icons/hicolor/256x256/apps`, dan entri desktop ke `~/.local/share/applications`. Skrip `uninstall.sh` menghapus file tersebut tanpa menghapus konfigurasi pengguna.
+Skrip `uninstall.sh` menghapus Control Center pengguna dan backend openhop tanpa menghapus data OpenCode.
 
 ## Verifikasi
 
@@ -102,13 +94,14 @@ Skrip `install.sh` menyalin binary ke `~/.local/bin`, ikon ke `~/.local/share/ic
 2. Periksa paket terpasang dengan `dpkg -s openhop-control-center`.
 3. Periksa daftar file paket dengan `dpkg -L openhop-control-center`.
 4. Periksa aset frontend dengan `ls /usr/lib/openhop-control-center/frontend`.
-5. Buka aplikasi lalu periksa pil status di bilah atas.
-6. Uji proxy lokal aktif dengan `curl -x http://127.0.0.1:41987 http://api.ipify.org`.
-7. Periksa status Tor dengan `systemctl status tor.service`.
-8. Periksa file autostart dengan `cat ~/.config/autostart/openhop-control-center.desktop`.
-9. Tutup jendela dengan tombol X. Pastikan proses masih berjalan dan port 41987 masih mendengarkan.
-10. Jalankan `openhop-control-center` lagi. Pastikan jendela instance utama muncul.
-11. Tekan "Keluar sepenuhnya" lalu konfirmasi. Pastikan proses berhenti dan port 41987 tertutup.
+5. Periksa skrip backend dengan `ls /usr/lib/opencode-unlimited/scripts`.
+6. Buka aplikasi lalu periksa pil status di bilah atas.
+7. Uji proxy lokal aktif dengan `curl -x http://127.0.0.1:41987 http://api.ipify.org`.
+8. Periksa status Tor dengan `systemctl status tor.service`.
+9. Periksa file autostart dengan `cat ~/.config/autostart/openhop-control-center.desktop`.
+10. Tutup jendela dengan tombol X. Pastikan proses masih berjalan dan port 41987 masih mendengarkan.
+11. Jalankan `openhop-control-center` lagi. Pastikan jendela instance utama muncul.
+12. Tekan "Keluar sepenuhnya" lalu konfirmasi. Pastikan proses berhenti dan port 41987 tertutup.
 
 Untuk memeriksa simulasi pemasangan paket:
 
@@ -160,30 +153,30 @@ Peringatan keamanan:
 
 ## Troubleshooting
 
-- **Gejala:** aplikasi menampilkan "openhop belum terpasang". **Penyebab:** data openhop tidak ada di `~/.local/share/opencode-unlimited`. **Perbaikan:** pasang openhop backend sesuai [README.md](README.md).
+- **Gejala:** aplikasi menampilkan "openhop belum terpasang". **Penyebab:** skrip backend tidak ada di folder pengguna maupun folder sistem. **Perbaikan:** jalankan `./install.sh` atau `openhop-backend-setup`.
 - **Gejala:** tombol "Mulai Tor" atau "Hentikan Tor" nonaktif. **Penyebab:** unit `tor.service` atau binary `tor` tidak ditemukan. **Perbaikan:** jalankan `sudo apt install tor`.
 - **Gejala:** proxy lokal membalas `502 Bad Gateway`. **Penyebab:** upstream mode aktif gagal. **Perbaikan:** periksa status upstream di tampilan Koneksi.
 - **Gejala:** port 41987 tidak mendengarkan. **Penyebab:** port dipakai proses lain atau aplikasi tidak berjalan. **Perbaikan:** hentikan proses pemakai port lalu jalankan ulang aplikasi.
 - **Gejala:** jendela tidak muncul setelah peluncuran ulang. **Penyebab:** instance utama tidak merespons socket. **Perbaikan:** periksa proses dengan `pgrep -a openhop-control-center`, lalu hentikan proses lama.
 - **Gejala:** tombol "Buka OpenCode" gagal. **Penyebab:** wrapper, direktori kerja, atau terminal tidak ditemukan. **Perbaikan:** perbaiki nilai terkait di tampilan Pengaturan.
 - **Gejala:** dialog Polkit tidak muncul. **Penyebab:** `pkexec` atau agen Polkit tidak tersedia di sesi. **Perbaikan:** periksa sesi desktop lalu jalankan perintah manual pada banner kegagalan.
-- **Gejala:** `./install-arm.sh` menolak arsitektur. **Penyebab:** mesin bukan ARM. **Perbaikan:** gunakan paket `.deb` amd64 di mesin amd64.
-- **Gejala:** build ARM gagal karena dependensi. **Penyebab:** paket build Tauri atau Node.js belum tersedia. **Perbaikan:** jalankan ulang skrip dan periksa keluaran `apt-get`.
+- **Gejala:** `./install.sh` menolak arsitektur. **Penyebab:** mesin bukan amd64, arm64, atau armhf. **Perbaikan:** gunakan arsitektur yang didukung.
+- **Gejala:** build ARM gagal karena dependensi. **Penyebab:** paket build Tauri atau Node.js belum tersedia. **Perbaikan:** jalankan ulang installer dan periksa keluaran `apt-get`.
 
 ## Batasan
 
 - Tidak ada fitur Ranking dan tidak ada permintaan jaringan untuk ranking.
 - Tidak ada ikon tray dan tidak ada menu tray.
-- Aplikasi tidak memasang ulang openhop backend dan tidak mengubah skrip openhop.
+- Installer di repo ini memasang backend dan Control Center sekaligus.
 - Aplikasi tidak mengunduh Tor dan tidak menyalakan `tor.service` otomatis.
 - Mode Tor dan proxy kustom aktif selama aplikasi berjalan.
 - Rotasi otomatis Guard hanya untuk WARP. Di mode Tor atau kustom, gunakan tombol "Ambil IP baru".
 - Fitur khusus Windows tidak tersedia: clean endpoint, mode VPN, openhop Turbo, patching OpenCode Desktop, voice typing, dan auto-update.
-- Paket `.deb` arm64 dan armhf belum disediakan di `release/`. Skrip ARM membangun paket secara native di perangkat.
+- Paket `.deb` arm64 dan armhf belum disediakan di `release/`. Installer membangun paket secara native di perangkat.
 
 ## Referensi
 
+- Panduan openhop Linux: [README.md](README.md)
 - Spesifikasi desain awal: [docs/superpowers/specs/2026-12-28-openhop-control-center-rs-design.md](docs/superpowers/specs/2026-12-28-openhop-control-center-rs-design.md)
 - Spesifikasi UI Windows, Tor, dan proxy kustom: [docs/superpowers/specs/2026-12-29-openhop-control-center-windows-ui-design.md](docs/superpowers/specs/2026-12-29-openhop-control-center-windows-ui-design.md)
 - Rencana implementasi UI: [docs/superpowers/plans/2026-12-29-openhop-control-center-windows-ui.md](docs/superpowers/plans/2026-12-29-openhop-control-center-windows-ui.md)
-- Panduan openhop Linux: [README.md](README.md)
