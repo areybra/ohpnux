@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>openhop Control Center</title>
+    <script>
+      document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: light)').matches
+        ? 'light'
+        : 'dark';
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/main.js" type="module"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-overview" viewBox="0 0 24 24">
+        <path d="M3 12h4l3-7 4 14 3-7h4" />
+      </symbol>
+      <symbol id="i-connection" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18" />
+        <path d="M12 3a15 15 0 0 1 0 18" />
+        <path d="M12 3a15 15 0 0 0 0 18" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3l7 3v6c0 4.4-3 7.5-7 9-4-1.5-7-4.6-7-9V6l7-3z" />
+        <path d="M9 12l2 2 4-4" />
+      </symbol>
+      <symbol id="i-tools" viewBox="0 0 24 24">
+        <path
+          d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+        />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h7M15 18h5" />
+        <circle cx="16" cy="6" r="2" />
+        <circle cx="8" cy="12" r="2" />
+        <circle cx="13" cy="18" r="2" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M21 21l-4.35-4.35" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+        <path d="M21 3v6h-6" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M7 4l13 8-13 8V4z" />
+      </symbol>
+      <symbol id="i-arrows" viewBox="0 0 24 24">
+        <path d="M16 3h5v5" />
+        <path d="M4 20L21 3" />
+        <path d="M21 16v5h-5" />
+        <path d="M15 15l6 6" />
+        <path d="M4 4l5 5" />
+      </symbol>
+      <symbol id="i-power" viewBox="0 0 24 24">
+        <path d="M12 3v9" />
+        <path d="M6.3 6.3a8 8 0 1 0 11.4 0" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M20 6L9 17l-5-5" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+        <path d="M12 9v4M12 17h.01" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5M12 8h.01" />
+      </symbol>
+      <symbol id="i-server" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="7" rx="2" />
+        <rect x="3" y="13" width="18" height="7" rx="2" />
+        <path d="M7 7.5h.01M7 16.5h.01" />
+      </symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24">
+        <path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.1 9.5 4.75 4.75 0 0 0 7 19h10.5z" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z" />
+        <path d="M14 3v5h5M9 13h6M9 17h6" />
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M7 9l3 3-3 3M13 15h4" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="1.6" opacity="0.35" />
+              <circle cx="16" cy="16" r="6.5" stroke="currentColor" stroke-width="1.8" opacity="0.65" />
+              <circle cx="16" cy="16" r="2.4" fill="currentColor" />
+              <path d="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <span class="brand-name">openhop</span>
+            <span class="brand-sub">Control Center</span>
+          </div>
+        </div>
+
+        <nav class="nav" data-i18n-aria="nav.aria" aria-label="Navigasi utama">
+          <button type="button" class="nav-item is-active" data-view="overview" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="#i-overview"></use></svg>
+            <span data-i18n="nav.overview">Ringkasan</span>
+          </button>
+          <button type="button" class="nav-item" data-view="connection">
+            <svg class="icon" aria-hidden="true"><use href="#i-connection"></use></svg>
+            <span data-i18n="nav.connection">Koneksi</span>
+          </button>
+          <button type="button" class="nav-item" data-view="protection">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+            <span data-i18n="nav.protection">Perlindungan</span>
+          </button>
+          <button type="button" class="nav-item" data-view="tools">
+            <svg class="icon" aria-hidden="true"><use href="#i-tools"></use></svg>
+            <span data-i18n="nav.tools">Alat &amp; diagnostik</span>
+          </button>
+          <button type="button" class="nav-item" data-view="settings">
+            <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+            <span data-i18n="nav.settings">Pengaturan</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <section class="sidebar-status" aria-label="Status saat ini" data-i18n-aria="sidebar.status_aria">
+          <div class="sidebar-status-head">
+            <span class="status-dot" id="side-dot"></span>
+            <span id="side-health" data-i18n="status.loading">Memuat…</span>
+          </div>
+          <dl class="status-list">
+            <div>
+              <dt data-i18n="label.mode">Mode</dt>
+              <dd id="side-mode">—</dd>
+            </div>
+            <div>
+              <dt data-i18n="label.egress_ip">IP keluar</dt>
+              <dd id="side-ip" class="mono">—</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="sidebar-foot">
+          <p class="sidebar-hint" data-i18n="sidebar.hint">
+            Menutup jendela hanya menyembunyikan aplikasi. Proxy dan worker tetap berjalan.
+          </p>
+          <button type="button" class="btn btn-quit" id="btn-quit-full">
+            <svg class="icon" aria-hidden="true"><use href="#i-power"></use></svg>
+            <span data-i18n="action.quit_full">Keluar sepenuhnya</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div class="topbar-heading">
+            <h1 id="page-title">Ringkasan</h1>
+            <p id="page-subtitle">Pantau kesehatan koneksi, layanan, dan pemakaian token.</p>
+          </div>
+          <div class="topbar-meta">
+            <span class="updated" id="updated-text"></span>
+            <span class="activity-pill" id="activity-pill" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="activity-text"></span>
+            </span>
+          </div>
+          <div class="topbar-actions">
+            <div class="search-wrap" id="search-wrap">
+              <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input
+                id="global-search"
+                class="search-input"
+                type="search"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="search-results"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Cari fitur atau pengaturan…"
+                aria-label="Cari fitur atau pengaturan"
+                data-i18n-placeholder="search.placeholder"
+                data-i18n-aria="search.aria"
+              />
+              <kbd class="search-kbd">Ctrl K</kbd>
+              <div class="search-results" id="search-results" role="listbox" hidden></div>
+            </div>
+            <button
+              type="button"
+              class="icon-btn"
+              id="btn-refresh"
+              title="Muat ulang status"
+              aria-label="Muat ulang status"
+              data-i18n-title="refresh.title"
+              data-i18n-aria="refresh.title"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="content" id="content">
+          <!-- RINGKASAN -->
+          <section class="view" id="view-overview" data-view="overview" aria-labelledby="page-title">
+            <div class="card hero" id="card-health">
+              <div class="hero-main">
+                <div class="eyebrow" data-i18n="overview.eyebrow">Status sistem</div>
+                <div class="hero-status">
+                  <span class="health-chip" id="health-chip">
+                    <span class="health-dot"></span>
+                    <span id="health-label">Memuat…</span>
+                  </span>
+                  <span class="mode-pill" id="hero-mode">—</span>
+                </div>
+                <h2 class="hero-title" id="hero-title">Memuat status…</h2>
+                <p class="hero-desc" id="hero-desc">—</p>
+                <div class="button-row">
+                  <button type="button" class="btn btn-primary" id="btn-open-opencode">
+                    <svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg>
+                    <span data-i18n="action.open_opencode">Buka OpenCode</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="btn-get-new-ip" data-op="hop">
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrows"></use></svg>
+                    <span data-i18n="action.get_new_ip">Ambil IP baru</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="btn-repair-all" data-op="repair_all">
+                    <svg class="icon" aria-hidden="true"><use href="#i-tools"></use></svg>
+                    <span data-i18n="action.repair_all">Perbaiki semua</span>
+                  </button>
+                </div>
+              </div>
+              <div class="hero-facts">
+                <div class="fact">
+                  <span class="fact-label" data-i18n="fact.egress_ip">IP keluar</span>
+                  <strong class="fact-value mono" id="ip-text">—</strong>
+                </div>
+                <div class="fact">
+                  <span class="fact-label" data-i18n="fact.local_proxy">Proxy lokal</span>
+                  <strong class="fact-value" id="proxy-text">—</strong>
+                  <span class="fact-note mono" id="proxy-detail">127.0.0.1:41987</span>
+                </div>
+                <div class="fact">
+                  <span class="fact-label" data-i18n="fact.warp">Cloudflare WARP</span>
+                  <strong class="fact-value" id="warp-text">—</strong>
+                </div>
+                <div class="fact">
+                  <span class="fact-label" data-i18n="fact.tor">Tor</span>
+                  <strong class="fact-value" id="tor-text">—</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <section class="card" id="card-services">
+                <header class="card-head">
+                  <h2 data-i18n="card.services">Layanan</h2>
+                  <span class="muted" data-i18n="card.services.hint">Kontrol cepat</span>
+                </header>
+                <div class="card-body">
+                  <div class="service-row">
+                    <div>
+                      <div class="service-name" data-i18n="service.keeper">Keeper</div>
+                      <div class="service-desc" data-i18n="service.keeper.desc">Menjaga koneksi keluar tetap hidup.</div>
+                    </div>
+                    <div class="service-controls">
+                      <span class="state-badge" id="keeper-state">—</span>
+                      <label class="switch">
+                        <input
+                          type="checkbox"
+                          id="toggle-keeper"
+                          aria-label="Aktifkan Keeper"
+                          data-i18n-aria="aria.keeper"
+                        />
+                        <span class="switch-track"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="service-row">
+                    <div>
+                      <div class="service-name" data-i18n="service.guard">Guard</div>
+                      <div class="service-desc" data-i18n="service.guard.desc">Memulihkan layanan saat terjadi gangguan.</div>
+                    </div>
+                    <div class="service-controls">
+                      <span class="state-badge" id="guard-state">—</span>
+                      <label class="switch">
+                        <input
+                          type="checkbox"
+                          id="toggle-guard"
+                          aria-label="Aktifkan Guard"
+                          data-i18n-aria="aria.guard"
+                        />
+                        <span class="switch-track"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="service-row">
+                    <div>
+                      <div class="service-name" data-i18n="service.proxy">Proxy lokal</div>
+                      <div class="service-desc" data-i18n="service.proxy.desc">
+                        Pintu keluar OpenCode di 127.0.0.1:41987.
+                      </div>
+                    </div>
+                    <div class="service-controls">
+                      <span class="state-badge" id="proxy-state">—</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card" id="card-tokens">
+                <header class="card-head">
+                  <h2 data-i18n="card.tokens">Penggunaan token</h2>
+                  <span class="muted" data-i18n="card.tokens.hint">Dari sesi OpenCode lokal</span>
+                </header>
+                <div class="card-body">
+                  <div class="token-top">
+                    <div>
+                      <div class="metric-label" data-i18n="token.cost">Total biaya</div>
+                      <div class="metric-lg mono" id="token-cost">—</div>
+                    </div>
+                    <div class="token-sessions">
+                      <div class="metric-label" data-i18n="token.sessions">Sesi / proyek</div>
+                      <div class="metric-md mono" id="token-sessions">—</div>
+                    </div>
+                  </div>
+                  <div class="metric-grid">
+                    <div>
+                      <div class="metric-label" data-i18n="token.input">Input</div>
+                      <div class="metric-value mono" id="token-input">—</div>
+                    </div>
+                    <div>
+                      <div class="metric-label" data-i18n="token.output">Output</div>
+                      <div class="metric-value mono" id="token-output">—</div>
+                    </div>
+                    <div>
+                      <div class="metric-label" data-i18n="token.cache_read">Cache baca</div>
+                      <div class="metric-value mono" id="token-cache-read">—</div>
+                    </div>
+                    <div>
+                      <div class="metric-label" data-i18n="token.cache_write">Cache tulis</div>
+                      <div class="metric-value mono" id="token-cache-write">—</div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <!-- KONEKSI -->
+          <section class="view" id="view-connection" data-view="connection" hidden>
+            <section class="card">
+              <header class="card-head">
+                <div>
+                  <h2 data-i18n="connection.title">Mode koneksi</h2>
+                  <p class="section-desc" data-i18n="connection.hint">Satu mode aktif untuk semua lalu lintas OpenCode.</p>
+                </div>
+              </header>
+              <div class="card-body">
+                <div class="mode-grid" id="mode-grid" role="radiogroup" aria-label="Mode koneksi" data-i18n-aria="connection.mode_aria">
+                  <button type="button" class="mode-card" id="mode-warp" data-mode="warp" role="radio" aria-checked="false">
+                    <span class="mode-card-head">
+                      <svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg>
+                      <span data-i18n="mode.warp">Cloudflare WARP</span>
+                    </span>
+                    <span class="mode-desc" data-i18n="mode.warp.desc">Terowongan WARP lokal dengan endpoint proxy 127.0.0.1:40000.</span>
+                    <span class="mode-current" data-i18n="mode.current">Sedang dipakai</span>
+                  </button>
+                  <button type="button" class="mode-card" id="mode-tor" data-mode="tor" role="radio" aria-checked="false">
+                    <span class="mode-card-head">
+                      <svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg>
+                      <span data-i18n="mode.tor">Tor</span>
+                    </span>
+                    <span class="mode-desc" data-i18n="mode.tor.desc">Layanan Tor sistem dengan endpoint SOCKS 127.0.0.1:9050.</span>
+                    <span class="mode-current" data-i18n="mode.current">Sedang dipakai</span>
+                  </button>
+                  <button type="button" class="mode-card" id="mode-custom" data-mode="custom" role="radio" aria-checked="false">
+                    <span class="mode-card-head">
+                      <svg class="icon" aria-hidden="true"><use href="#i-server"></use></svg>
+                      <span data-i18n="mode.custom">Proxy kustom</span>
+                    </span>
+                    <span class="mode-desc" data-i18n="mode.custom.desc">Daftar proxy SOCKS5 atau HTTP milik Anda.</span>
+                    <span class="mode-current" data-i18n="mode.current">Sedang dipakai</span>
+                  </button>
+                </div>
+
+                <div class="mode-panel" id="panel-warp">
+                  <div class="panel-head">
+                    <h3 data-i18n="panel.warp.title">Cloudflare WARP</h3>
+                    <p data-i18n="panel.warp.desc">WARP menyediakan terowongan lokal yang ringan dan cepat untuk lalu lintas OpenCode.</p>
+                  </div>
+                  <div class="inline-facts">
+                    <div class="inline-fact">
+                      <span class="fact-label" data-i18n="panel.warp.endpoint">Endpoint</span>
+                      <strong class="mono">127.0.0.1:40000</strong>
+                    </div>
+                    <div class="inline-fact">
+                      <span class="fact-label" data-i18n="panel.warp.status">Status WARP</span>
+                      <strong id="warp-panel-status">—</strong>
+                    </div>
+                  </div>
+                  <div class="button-row">
+                    <button type="button" class="btn btn-secondary" id="btn-reconnect-warp" data-op="reconnect_warp">
+                      <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                      <span data-i18n="action.reconnect_warp">Sambung ulang WARP</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="mode-panel" id="panel-tor" hidden>
+                  <div class="panel-head">
+                    <h3 data-i18n="panel.tor.title">Tor</h3>
+                    <p data-i18n="panel.tor.desc">Tor berjalan sebagai layanan sistem. Menghentikan Tor memutus koneksi mode Tor.</p>
+                  </div>
+                  <div class="inline-facts">
+                    <div class="inline-fact">
+                      <span class="fact-label" data-i18n="panel.tor.endpoint">Endpoint</span>
+                      <strong class="mono">127.0.0.1:9050</strong>
+                    </div>
+                    <div class="inline-fact">
+                      <span class="fact-label" data-i18n="panel.tor.status">Status Tor</span>
+                      <strong id="tor-panel-status">—</strong>
+                    </div>
+                  </div>
+                  <div class="button-row">
+                    <button type="button" class="btn btn-secondary" id="btn-start-tor" data-op="start_tor">
+                      <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+                      <span data-i18n="action.start_tor">Mulai Tor</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btn-stop-tor" data-op="stop_tor">
+                      <svg class="icon" aria-hidden="true"><use href="#i-power"></use></svg>
+                      <span data-i18n="action.stop_tor">Hentikan Tor</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btn-tor-new-ip">
+                      <svg class="icon" aria-hidden="true"><use href="#i-arrows"></use></svg>
+                      <span data-i18n="action.tor_new_ip">Minta IP Tor baru</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="mode-panel" id="panel-custom" hidden>
+                  <div class="panel-head">
+                    <h3 data-i18n="panel.custom.title">Proxy kustom</h3>
+                    <p data-i18n="panel.custom.desc">Tempel satu proxy per baris dengan format host:port atau user:pass@host:port.</p>
+                  </div>
+                  <div class="inline-facts">
+                    <div class="inline-fact">
+                      <span class="fact-label" data-i18n="panel.custom.summary">Daftar proxy</span>
+                      <strong id="custom-summary">Belum ada proxy</strong>
+                    </div>
+                    <div class="inline-fact">
+                      <span class="fact-label" data-i18n="panel.custom.validity">Validitas</span>
+                      <strong id="custom-validity">—</strong>
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="select-custom-type" data-i18n="label.proxy_kind">Jenis proxy</label>
+                    <select class="input" id="select-custom-type">
+                      <option value="socks5" data-i18n="option.socks5">SOCKS5</option>
+                      <option value="http" data-i18n="option.http">HTTP</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="custom-proxies" data-i18n="label.proxy_list">Daftar proxy</label>
+                    <textarea
+                      class="input"
+                      id="custom-proxies"
+                      rows="5"
+                      spellcheck="false"
+                      placeholder="host:port per baris"
+                      data-i18n-placeholder="custom.placeholder"
+                    ></textarea>
+                  </div>
+                  <div class="button-row">
+                    <button type="button" class="btn btn-primary" id="btn-save-custom">
+                      <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                      <span data-i18n="action.save_custom">Simpan &amp; pakai daftar</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btn-next-custom">
+                      <svg class="icon" aria-hidden="true"><use href="#i-arrows"></use></svg>
+                      <span data-i18n="action.next_custom">Proxy berikutnya</span>
+                    </button>
+                  </div>
+                  <div class="divider"></div>
+                  <div class="subhead">
+                    <h4 data-i18n="import.title">Impor dari file</h4>
+                    <p data-i18n="import.desc">Ambil proxy valid dari file teks.</p>
+                  </div>
+                  <div class="inline-form">
+                    <div class="form-field">
+                      <label for="input-import-path" data-i18n="import.label">Path file proxy</label>
+                      <input
+                        class="input mono"
+                        type="text"
+                        id="input-import-path"
+                        spellcheck="false"
+                        placeholder="~/Downloads/proxies.txt"
+                        data-i18n-placeholder="import.placeholder"
+                      />
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="btn-import-custom">
+                      <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>
+                      <span data-i18n="action.import_custom">Impor file</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <!-- PERLINDUNGAN -->
+          <section class="view" id="view-protection" data-view="protection" hidden>
+            <div class="grid-2">
+              <section class="card protection-card" id="card-keeper">
+                <div class="card-body">
+                  <div class="protection-head">
+                    <div class="protection-icon" aria-hidden="true">
+                      <svg class="icon"><use href="#i-shield"></use></svg>
+                    </div>
+                    <div class="protection-title">
+                      <h2 data-i18n="service.keeper">Keeper</h2>
+                      <p class="section-desc" data-i18n="protection.keeper.desc">
+                        Menjaga koneksi keluar tetap hidup di latar belakang.
+                      </p>
+                    </div>
+                    <label class="switch">
+                      <input
+                        type="checkbox"
+                        id="toggle-keeper-page"
+                        aria-label="Aktifkan Keeper"
+                        data-i18n-aria="aria.keeper"
+                      />
+                      <span class="switch-track"></span>
+                    </label>
+                  </div>
+                  <div class="protection-foot">
+                    <span class="state-badge" id="keeper-state-page">—</span>
+                    <button type="button" class="btn btn-secondary" id="btn-restart-keeper" data-op="restart_keeper">
+                      <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                      <span data-i18n="action.restart_keeper_short">Mulai ulang</span>
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card protection-card" id="card-guard">
+                <div class="card-body">
+                  <div class="protection-head">
+                    <div class="protection-icon" aria-hidden="true">
+                      <svg class="icon"><use href="#i-shield"></use></svg>
+                    </div>
+                    <div class="protection-title">
+                      <h2 data-i18n="service.guard">Guard</h2>
+                      <p class="section-desc" data-i18n="protection.guard.desc">
+                        Memulihkan layanan dan koneksi saat terjadi gangguan.
+                      </p>
+                    </div>
+                    <label class="switch">
+                      <input
+                        type="checkbox"
+                        id="toggle-guard-page"
+                        aria-label="Aktifkan Guard"
+                        data-i18n-aria="aria.guard"
+                      />
+                      <span class="switch-track"></span>
+                    </label>
+                  </div>
+                  <div class="protection-foot">
+                    <span class="state-badge" id="guard-state-page">—</span>
+                    <button type="button" class="btn btn-secondary" id="btn-restart-guard" data-op="restart_guard">
+                      <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                      <span data-i18n="action.restart_guard_short">Mulai ulang</span>
+                    </button>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="info-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+              <div>
+                <strong data-i18n="protection.note.title">Perilaku jendela</strong>
+                <span data-i18n="protection.note.body">
+                  Menutup jendela (X) hanya menyembunyikan aplikasi. Proxy lokal, Tor, dan worker tetap berjalan. Gunakan
+                  Keluar sepenuhnya untuk menghentikan semua proses.
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ALAT & DIAGNOSTIK -->
+          <section class="view" id="view-tools" data-view="tools" hidden>
+            <section class="card" id="card-actions">
+              <header class="card-head">
+                <div>
+                  <h2 data-i18n="tools.actions.title">Tindakan perbaikan</h2>
+                  <p class="section-desc" data-i18n="tools.actions.hint">
+                    Operasi berjalan di worker latar. Status diperbarui otomatis.
+                  </p>
+                </div>
+              </header>
+              <div class="card-body action-grid">
+                <div class="action-tile">
+                  <div class="action-copy">
+                    <div class="action-name" data-i18n="action.repair_all">Perbaiki semua</div>
+                    <p class="action-desc" data-i18n="tools.repair_all.desc">Jalankan pemulihan menyeluruh untuk layanan dan koneksi.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="btn-repair-all-tools" data-op="repair_all">
+                    <span data-i18n="tools.run">Jalankan</span>
+                  </button>
+                </div>
+                <div class="action-tile">
+                  <div class="action-copy">
+                    <div class="action-name" data-i18n="action.get_new_ip">Ambil IP baru</div>
+                    <p class="action-desc" data-i18n="tools.get_new_ip.desc">Minta alamat keluar baru sesuai mode aktif.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="btn-get-new-ip-tools" data-op="hop">
+                    <span data-i18n="tools.run">Jalankan</span>
+                  </button>
+                </div>
+                <div class="action-tile">
+                  <div class="action-copy">
+                    <div class="action-name" data-i18n="action.restart_keeper">Mulai ulang Keeper</div>
+                    <p class="action-desc" data-i18n="tools.restart_keeper.desc">Hentikan lalu jalankan ulang layanan Keeper.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="btn-restart-keeper-tool" data-op="restart_keeper">
+                    <span data-i18n="tools.run">Jalankan</span>
+                  </button>
+                </div>
+                <div class="action-tile">
+                  <div class="action-copy">
+                    <div class="action-name" data-i18n="action.restart_guard">Mulai ulang Guard</div>
+                    <p class="action-desc" data-i18n="tools.restart_guard.desc">Hentikan lalu jalankan ulang layanan Guard.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="btn-restart-guard-tool" data-op="restart_guard">
+                    <span data-i18n="tools.run">Jalankan</span>
+                  </button>
+                </div>
+                <div class="action-tile">
+                  <div class="action-copy">
+                    <div class="action-name" data-i18n="action.reconnect_warp">Sambung ulang WARP</div>
+                    <p class="action-desc" data-i18n="tools.reconnect_warp.desc">Putuskan lalu sambungkan ulang koneksi WARP.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="btn-reconnect-warp-tool" data-op="reconnect_warp">
+                    <span data-i18n="tools.run">Jalankan</span>
+                  </button>
+                </div>
+                <div class="action-tile">
+                  <div class="action-copy">
+                    <div class="action-name" data-i18n="action.run_doctor">Jalankan Doctor</div>
+                    <p class="action-desc" data-i18n="tools.run_doctor.desc">Periksa kesehatan sistem dan kumpulkan temuan.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="btn-run-doctor" data-op="run_doctor">
+                    <span data-i18n="tools.run">Jalankan</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <div class="grid-2">
+              <section class="card" id="card-report">
+                <header class="card-head">
+                  <div>
+                    <h2 data-i18n="tools.report.title">Laporan diagnostik</h2>
+                    <p class="section-desc" data-i18n="tools.report.desc">
+                      Buat arsip zip lokal berisi log dan status untuk dianalisis.
+                    </p>
+                  </div>
+                </header>
+                <div class="card-body">
+                  <div class="form-field">
+                    <label for="input-report-path" data-i18n="tools.report.path_label">Path laporan</label>
+                    <input
+                      class="input mono"
+                      type="text"
+                      id="input-report-path"
+                      spellcheck="false"
+                      placeholder="~/openhop-report.zip"
+                      data-i18n-placeholder="tools.report.placeholder"
+                    />
+                  </div>
+                  <div class="button-row">
+                    <button type="button" class="btn btn-primary" id="btn-create-report" data-op="build_report">
+                      <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>
+                      <span data-i18n="action.create_report">Buat laporan</span>
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card" id="card-doctor">
+                <header class="card-head">
+                  <div>
+                    <h2 data-i18n="doctor.title">Hasil Doctor</h2>
+                    <p class="section-desc" id="doctor-meta" data-i18n="doctor.hint">Pemeriksaan terakhir dari backend</p>
+                  </div>
+                  <span class="state-badge" id="doctor-badge">—</span>
+                </header>
+                <div class="card-body">
+                  <p class="empty-text" id="doctor-empty" data-i18n="doctor.empty">
+                    Belum ada hasil. Jalankan Doctor untuk memeriksa sistem.
+                  </p>
+                  <p class="error-text" id="doctor-error" hidden></p>
+                  <ul class="check-list" id="doctor-checks" hidden></ul>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <!-- PENGATURAN -->
+          <section class="view" id="view-settings" data-view="settings" hidden>
+            <form class="settings-form" id="settings-form" novalidate>
+              <section class="card settings-group">
+                <header class="card-head">
+                  <div>
+                    <h2 data-i18n="settings.interface">Antarmuka</h2>
+                    <p class="section-desc" data-i18n="settings.interface.desc">Bahasa, tema, dan gerakan visual.</p>
+                  </div>
+                </header>
+                <div class="settings-list">
+                  <div class="setting-row">
+                    <div class="setting-text">
+                      <label class="setting-label" for="select-language" data-i18n="settings.language">Bahasa</label>
+                      <p class="setting-help" data-i18n="settings.language.desc">Bahasa tampilan aplikasi.</p>
+                    </div>
+                    <div class="setting-control">
+                      <select class="input" id="select-language">
+                        <option value="auto" data-i18n="option.auto">Otomatis</option>
+                        <option value="id" data-i18n="option.id">Indonesia</option>
+                        <option value="en" data-i18n="option.en">English</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-text">
+                      <label class="setting-label" for="select-theme" data-i18n="settings.theme">Tema</label>
+                      <p class="setting-help" data-i18n="settings.theme.desc">Pilih tampilan gelap, terang, atau ikuti sistem.</p>
+                    </div>
+                    <div class="setting-control">
+                      <select class="input" id="select-theme">
+                        <option value="system" data-i18n="option.system">Ikuti sistem</option>
+                        <option value="dark" data-i18n="option.dark">Gelap</option>
+                        <option value="light" data-i18n="option.light">Terang</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-text">
+                      <span class="setting-label" id="label-animations" data-i18n="settings.animations">Animasi</span>
+                      <p class="setting-help" data-i18n="settings.animations.desc">Tampilkan transisi halus saat berpindah tampilan.</p>
+                    </div>
+                    <div class="setting-control is-switch">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-animations" aria-labelledby="label-animations" />
+                        <span class="switch-track"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card settings-group">
+                <header class="card-head">
+                  <div>
+                    <h2 data-i18n="settings.updates">Pembaruan &amp; peringatan</h2>
+                    <p class="section-desc" data-i18n="settings.updates.desc">Interval data dan penanda kondisi kritis.</p>
+                  </div>
+                </header>
+                <div class="settings-list">
+                  <div class="setting-row">
+                    <div class="setting-text">
+                      <label class="setting-label" for="input-interval" data-i18n="settings.refresh">Pembaruan status</label>
+                      <p class="setting-help" data-i18n="settings.refresh.desc">Interval pembaruan data di latar belakang (5–60 detik).</p>
+                    </div>
+                    <div class="setting-control">
+                      <input class="input mono" type="number" id="input-interval" min="5" max="60" step="1" value="10" />
+                    </div>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-text">
+                      <span class="setting-label" id="label-notify-critical" data-i18n="settings.notify_critical">
+                        Peringatan kritis
+                      </span>
+                      <p class="setting-help" data-i18n="settings.notify_critical.desc">
+                        Tandai kondisi kritis di antarmuka dan notifikasi sistem.
+                      </p>
+                    </div>
+                    <div class="setting-control is-switch">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-notify-critical" aria-labelledby="label-notify-critical" />
+                        <span class="switch-track"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card settings-group">
+                <header class="card-head">
+                  <div>
+                    <h2 data-i18n="settings.opencode">OpenCode</h2>
+                    <p class="section-desc" data-i18n="settings.opencode.desc">
+                      Perintah, direktori kerja, dan terminal untuk membuka OpenCode.
+                    </p>
+                  </div>
+                </header>
+                <div class="settings-list">
+                  <div class="setting-row">
+                    <div class="setting-text">
+                      <label class="setting-label" for="input-wrapper" data-i18n="settings.wrapper">Wrapper OpenCode</label>
+                      <p class="setting-help" data-i18n="settings.wrapper.desc">Path executable pembungkus OpenCode.</p>
+                    </div>
+                    <div class="setting-control">
+                      <input class="input mono" type="text" id="input-wrapper" spellcheck="false" />
+                    </div>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-text">
+                      <label class="setting-label" for="input-workdir" data-i18n="settings.workdir">Direktori kerja</label>
+                      <p class="setting-help" data-i18n="settings.workdir.desc">Folder awal saat OpenCode dibuka.</p>
+                    </div>
+                    <div class="setting-control">
+                      <input class="input mono" type="text" id="input-workdir" spellcheck="false" />
+                    </div>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-text">
+                      <label class="setting-label" for="input-terminal" data-i18n="settings.terminal">Terminal</label>
+                      <p class="setting-help" data-i18n="settings.terminal.desc">Kosongkan untuk deteksi otomatis.</p>
+                    </div>
+                    <div class="setting-control">
+                      <input
+                        class="input mono"
+                        type="text"
+                        id="input-terminal"
+                        spellcheck="false"
+                        placeholder="xdg-terminal-exec"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card settings-group">
+                <header class="card-head">
+                  <div>
+                    <h2 data-i18n="settings.startup">Startup</h2>
+                    <p class="section-desc" data-i18n="settings.startup.desc">Perilaku saat login dan saat aplikasi dimulai.</p>
+                  </div>
+                </header>
+                <div class="settings-list">
+                  <div class="setting-row">
+                    <div class="setting-text">
+                      <span class="setting-label" id="label-autostart" data-i18n="settings.autostart">
+                        Jalankan saat login
+                      </span>
+                      <p class="setting-help" data-i18n="settings.autostart.desc">Pasang entri autostart untuk pengguna ini.</p>
+                    </div>
+                    <div class="setting-control is-switch">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-autostart" aria-labelledby="label-autostart" />
+                        <span class="switch-track"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-text">
+                      <span class="setting-label" id="label-start-hidden" data-i18n="settings.start_hidden">
+                        Mulai tersembunyi
+                      </span>
+                      <p class="setting-help" data-i18n="settings.start_hidden.desc">
+                        Jalankan di latar belakang tanpa menampilkan jendela.
+                      </p>
+                    </div>
+                    <div class="setting-control is-switch">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-start-hidden" aria-labelledby="label-start-hidden" />
+                        <span class="switch-track"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <div class="save-bar" id="save-bar">
+                <div class="save-state">
+                  <span class="save-dot" id="save-dot"></span>
+                  <span id="save-state-text">Semua perubahan tersimpan.</span>
+                </div>
+                <div class="button-row">
+                  <button type="button" class="btn btn-ghost" id="btn-reset-settings" data-i18n="settings.reset">
+                    Batalkan perubahan
+                  </button>
+                  <button type="submit" class="btn btn-primary" id="btn-save-settings" data-i18n="settings.save">
+                    Simpan perubahan
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="quit-modal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="quit-title" aria-describedby="quit-desc">
+        <div class="modal-icon" aria-hidden="true">
+          <svg class="icon"><use href="#i-power"></use></svg>
+        </div>
+        <h2 id="quit-title" data-i18n="quit.title">Keluar sepenuhnya?</h2>
+        <p id="quit-desc" data-i18n="quit.body">
+          Proxy lokal, worker, dan layanan latar akan berhenti. Jendela tidak bisa dibuka lagi tanpa menjalankan ulang
+          aplikasi.
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="quit-cancel" data-i18n="quit.cancel">Batal</button>
+          <button type="button" class="btn btn-danger" id="quit-confirm" data-i18n="quit.confirm">
+            Ya, keluar sepenuhnya
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  </body>
+</html>

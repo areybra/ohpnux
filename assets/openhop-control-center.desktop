@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=openhop Control Center
+Name[id]=openhop Control Center
+Comment=Kontrol openhop dan Cloudflare WARP
+Comment[en]=Control openhop and Cloudflare WARP
+Exec=openhop-control-center
+Icon=openhop-control-center
+Terminal=false
+Categories=Network;Utility;
+StartupNotify=true
+StartupWMClass=openhop-control-center

@@ -1,0 +1,64 @@
+{
+  "productName": "openhop-control-center",
+  "mainBinaryName": "openhop-control-center",
+  "version": "0.1.0",
+  "identifier": "com.openhop.controlcenter",
+  "build": {
+    "frontendDist": "../frontend/dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": {
+      "script": "npm run dev",
+      "cwd": "../frontend"
+    },
+    "beforeBuildCommand": {
+      "script": "npm run build",
+      "cwd": "../frontend"
+    }
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "openhop Control Center",
+        "width": 1120,
+        "height": 740,
+        "minWidth": 900,
+        "minHeight": 620,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": true,
+        "transparent": false,
+        "center": true,
+        "skipTaskbar": false,
+        "alwaysOnTop": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb"],
+    "publisher": "openhop <openhop@localhost>",
+    "copyright": "Copyright (c) 2026 openhop",
+    "category": "Utility",
+    "shortDescription": "Kontrol openhop dan Cloudflare WARP",
+    "longDescription": "Aplikasi desktop Linux untuk mengontrol openhop, Cloudflare WARP, Tor, dan proxy kustom melalui satu proxy lokal fail-closed.\n\nFitur utama: status kesehatan, IP aktif, mode koneksi, pemeriksaan doctor, log guard dan OpenCode, pengaturan tema dan bahasa, serta keluar penuh yang menghentikan proxy lokal.",
+    "icon": [
+      "../assets/openhop-control-center.png"
+    ],
+    "resources": {
+      "../frontend/dist": "frontend"
+    },
+    "linux": {
+      "deb": {
+        "section": "net",
+        "priority": "optional",
+        "desktopTemplate": "../assets/openhop-control-center.desktop.hbs",
+        "changelog": "../assets/debian/changelog",
+        "postInstallScript": "../assets/debian/postinst",
+        "postRemoveScript": "../assets/debian/postrm"
+      }
+    }
+  }
+}

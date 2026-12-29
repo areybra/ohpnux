@@ -1,0 +1,1816 @@
+//! Teks antarmuka Indonesia dan Inggris.
+
+use crate::model::{Language, LanguageSetting};
+
+const ID: &[(&str, &str)] = &[
+    ("app.name", "openhop"),
+    ("app.subtitle", "Control Center"),
+    ("nav.group_monitor", "PANTAU"),
+    ("nav.group_care", "RAWAT"),
+    ("nav.group_app", "APLIKASI"),
+    ("nav.dashboard", "Dashboard"),
+    ("nav.connection", "Connection"),
+    ("nav.logs", "Logs"),
+    ("nav.repair", "Repair"),
+    ("nav.report", "Report"),
+    ("nav.settings", "Settings"),
+    ("nav.ranking", "Ranking"),
+    ("health.healthy", "Sehat"),
+    ("health.warning", "Perlu perhatian"),
+    ("health.critical", "Bermasalah"),
+    ("health.unknown", "Memuat"),
+    ("header.refresh", "Refresh"),
+    (
+        "header.refresh_tip",
+        "Muat ulang data dan jalankan doctor (Ctrl+R atau F5)",
+    ),
+    ("header.refreshing", "Memperbarui…"),
+    ("common.copy", "Salin"),
+    ("common.copied", "Disalin"),
+    ("common.close", "Tutup"),
+    ("common.quit_full", "Keluar sepenuhnya"),
+    ("common.detail", "Detail teknis"),
+    ("common.hide_detail", "Sembunyikan detail"),
+    ("common.cancel", "Batalkan"),
+    ("common.retry", "Coba lagi"),
+    ("common.not_available", "Tidak tersedia"),
+    ("common.unknown", "Tidak diketahui"),
+    ("common.auto", "Otomatis"),
+    ("common.manual_copy", "Salin perintah"),
+    ("common.copy_detail", "Salin detail"),
+    ("service.active", "Aktif"),
+    ("service.inactive", "Tidak aktif"),
+    ("service.failed", "Gagal"),
+    ("service.unknown", "Tidak diketahui"),
+    ("doctor.section", "Pemeriksaan terakhir"),
+    ("doctor.summary", "{passed} dari {total} pemeriksaan lulus"),
+    ("doctor.running", "Doctor sedang berjalan…"),
+    (
+        "doctor.never",
+        "Doctor belum dijalankan. Tekan Refresh untuk memeriksa.",
+    ),
+    (
+        "doctor.error_timeout",
+        "Doctor melewati batas waktu 120 detik.",
+    ),
+    ("doctor.error_canceled", "Doctor dibatalkan."),
+    (
+        "doctor.error_spawn",
+        "Doctor tidak dapat dijalankan: {detail}",
+    ),
+    ("doctor.error_failed", "Doctor gagal: {detail}"),
+    ("doctor.stale", "Hasil terakhir tetap ditampilkan."),
+    ("doctor.run", "Jalankan doctor"),
+    (
+        "doctor.no_checks",
+        "Doctor tidak mengembalikan baris pemeriksaan.",
+    ),
+    ("doctor.updated", "Diperiksa {time}"),
+    ("dash.summary_healthy", "Semua berjalan"),
+    ("dash.summary_warning", "Perlu perhatian"),
+    ("dash.summary_critical", "Bermasalah"),
+    (
+        "dash.desc_healthy",
+        "Keeper, guard, WARP, dan egress lulus pemeriksaan.",
+    ),
+    (
+        "dash.desc_warning",
+        "Ada temuan yang perlu diperiksa. Lihat detail pemeriksaan di bawah.",
+    ),
+    (
+        "dash.desc_critical",
+        "Ada masalah aktif. Jalankan Perbaiki semua atau periksa detailnya.",
+    ),
+    ("dash.active_ip", "IP aktif"),
+    ("dash.no_ip", "Belum ada IP aktif"),
+    ("dash.copy_ip", "Salin IP"),
+    ("dash.open_opencode", "Buka OpenCode"),
+    ("dash.new_ip", "Ambil IP baru"),
+    ("dash.repair_all", "Perbaiki semua"),
+    ("dash.stat_hops", "Total hop"),
+    ("dash.stat_failed", "Hop gagal"),
+    ("dash.stat_used", "Alamat terpakai"),
+    ("dash.stat_last", "Hop terakhir"),
+    ("dash.backoff_note", "Backoff aktif sampai {time}"),
+    ("dash.state_error", "Data state tidak tersedia: {reason}"),
+    ("dash.updated", "Diperbarui {time}"),
+    ("dash.check_ok", "lulus"),
+    ("not_installed.title", "openhop belum terpasang"),
+    (
+        "not_installed.body",
+        "Data openhop tidak ditemukan di folder data pengguna. Pasang openhop lebih dulu, lalu periksa lagi.",
+    ),
+    (
+        "not_installed.command",
+        "# Pasang openhop mengikuti petunjuk di https://openhop.cfd, lalu jalankan ulang aplikasi ini.",
+    ),
+    ("not_installed.check_again", "Periksa lagi"),
+    ("op.refresh", "Refresh"),
+    ("op.run_doctor", "Jalankan doctor"),
+    ("op.hop", "Ambil IP baru"),
+    ("op.repair_all", "Perbaiki semua"),
+    ("op.restart_keeper", "Restart keeper"),
+    ("op.restart_guard", "Restart guard"),
+    ("op.reconnect_warp", "Reconnect WARP"),
+    ("op.refresh_logs", "Muat ulang log"),
+    ("op.build_report", "Buat laporan"),
+    ("op.running", "Menjalankan {op}…"),
+    ("op.step", "Langkah: {step}"),
+    ("op.queued", "{count} operasi menunggu"),
+    (
+        "op.hop_slow",
+        "Hop masih berjalan. Proses ini bisa memakan waktu beberapa menit.",
+    ),
+    ("op.cancel", "Batalkan"),
+    ("op.canceling", "Membatalkan…"),
+    (
+        "op.hop_cancel_warn",
+        "Keeper bisa tertinggal mati sampai pemulihan selesai.",
+    ),
+    ("step.doctor", "memeriksa doctor"),
+    ("step.snapshot", "membaca status"),
+    ("step.restart_keeper", "menyalakan ulang keeper"),
+    ("step.restart_guard", "menyalakan ulang guard"),
+    ("step.reconnect_warp", "menyambung ulang WARP"),
+    ("step.hop", "mengganti IP"),
+    ("step.recover_keeper", "memulihkan keeper"),
+    ("step.report", "menyusun laporan"),
+    ("step.logs", "memuat log"),
+    ("conn.mode_title", "Mode koneksi"),
+    ("conn.mode_proxy", "WARP proxy"),
+    (
+        "conn.mode_proxy_desc",
+        "Aplikasi memakai proxy lokal WARP di port {port}. Lalu lintas lain tidak diarahkan ke WARP.",
+    ),
+    ("conn.mode_tunnel", "WARP tunnel"),
+    (
+        "conn.mode_tunnel_desc",
+        "Tunnel penuh mengarahkan seluruh lalu lintas perangkat melalui WARP.",
+    ),
+    ("conn.mode_unknown", "Mode tidak diketahui"),
+    (
+        "conn.mode_unknown_desc",
+        "Pengaturan WARP tidak dapat dibaca.",
+    ),
+    ("conn.status_title", "Status jalur"),
+    ("conn.tunnel", "Tunnel"),
+    ("conn.protocol", "Protokol"),
+    ("conn.egress_ip", "IP egress"),
+    ("conn.service_keeper", "Keeper"),
+    ("conn.service_guard", "Guard"),
+    ("conn.warp_connected", "Terhubung"),
+    ("conn.warp_disconnected", "Terputus"),
+    ("conn.warp_unknown", "Tidak diketahui"),
+    ("conn.copy_ip", "Salin IP"),
+    ("conn.change_mode_title", "Pilihan mode"),
+    (
+        "conn.change_mode_body",
+        "Mode diatur oleh unit systemd dan membutuhkan root. Aplikasi tidak mengubahnya langsung. Salin perintah berikut di terminal:",
+    ),
+    (
+        "conn.change_mode_cmd",
+        "sudo systemctl edit opencode-unlimited-keeper\n# Tambahkan di bagian [Service]:\n[Service]\nEnvironment=OUC_WARP_MODE={mode}\nsudo systemctl restart opencode-unlimited-keeper",
+    ),
+    ("conn.current_badge", "Aktif"),
+    ("conn.proxy_option", "Proxy (port 40000)"),
+    ("conn.tunnel_option", "Tunnel penuh"),
+    ("conn.other_title", "Opsi lain"),
+    ("conn.tor", "Tor"),
+    ("conn.custom_proxy", "Proxy kustom"),
+    ("conn.clean_endpoint", "Clean endpoint"),
+    ("conn.unavailable_linux", "Tidak tersedia di Linux"),
+    (
+        "conn.unavailable_reason",
+        "Skrip openhop Linux tidak menyediakan opsi ini.",
+    ),
+    ("conn.new_ip", "Ambil IP baru"),
+    ("logs.source", "Sumber"),
+    ("logs.guard", "Guard"),
+    ("logs.opencode", "OpenCode"),
+    ("logs.filter_label", "Filter log"),
+    ("logs.filter_placeholder", "Cari teks di log…"),
+    ("logs.auto_scroll", "Ikuti log terbaru"),
+    ("logs.copy", "Salin log"),
+    ("logs.refresh_tip", "Muat ulang log"),
+    ("logs.empty", "Belum ada baris log"),
+    (
+        "logs.empty_filter",
+        "Tidak ada baris yang cocok dengan filter.",
+    ),
+    ("logs.empty_source", "File log belum berisi data."),
+    ("logs.error", "Log tidak dapat dibaca: {error}"),
+    ("logs.lines", "{filtered} dari {total} baris"),
+    ("logs.errors_title", "Riwayat error"),
+    (
+        "logs.errors_none",
+        "Tidak ada baris kegagalan yang terdeteksi.",
+    ),
+    ("repair.title", "Perbaiki openhop"),
+    (
+        "repair.desc",
+        "Perbaiki semua menjalankan doctor, merestart service yang mati, lalu menjalankan doctor lagi untuk memastikan hasilnya.",
+    ),
+    ("repair.primary", "Perbaiki semua"),
+    ("repair.flow", "Doctor → restart service mati → doctor"),
+    (
+        "repair.root_note",
+        "Restart keeper dan Ambil IP baru memakai dialog Polkit sistem. Kata sandi tidak diminta di dalam aplikasi ini.",
+    ),
+    ("repair.keeper_title", "Restart keeper"),
+    (
+        "repair.keeper_desc",
+        "Service root yang menjaga tunnel WARP dan kill-switch.",
+    ),
+    ("repair.guard_title", "Restart guard"),
+    (
+        "repair.guard_desc",
+        "Service pengguna yang memantau kuota dan merotasi IP otomatis.",
+    ),
+    ("repair.warp_title", "Reconnect WARP"),
+    (
+        "repair.warp_desc",
+        "Menyambungkan ulang klien WARP tanpa menghapus registrasi.",
+    ),
+    ("repair.doctor_title", "Jalankan doctor"),
+    (
+        "repair.doctor_desc",
+        "Memeriksa service, tunnel, egress, dan entri OpenCode tanpa mengubah keadaan.",
+    ),
+    ("repair.btn_keeper", "Restart keeper"),
+    ("repair.btn_guard", "Restart guard"),
+    ("repair.btn_warp", "Reconnect WARP"),
+    ("repair.btn_doctor", "Jalankan doctor"),
+    ("report.title", "Buat laporan diagnostik"),
+    (
+        "report.desc",
+        "Laporan dibuat lokal sebagai file zip. Aplikasi tidak mengunggah apa pun.",
+    ),
+    ("report.contents_title", "Isi laporan"),
+    (
+        "report.file_doctor",
+        "Keluaran terakhir opencode-unlimited-doctor",
+    ),
+    ("report.file_state", "Salinan guard/state.json"),
+    ("report.file_guard", "500 baris terakhir guard.log"),
+    (
+        "report.file_system",
+        "Info sistem, status, dan versi aplikasi",
+    ),
+    ("report.file_app", "Versi aplikasi dan waktu pembuatan"),
+    (
+        "report.ip_warning",
+        "Laporan berisi alamat IP dan data koneksi. Simpan di tempat aman dan bagikan hanya kepada pihak yang dipercaya.",
+    ),
+    ("report.path_label", "Lokasi simpan"),
+    (
+        "report.path_help",
+        "Folder induk harus sudah ada. File lama tidak akan ditimpa.",
+    ),
+    (
+        "report.path_error_empty",
+        "Lokasi simpan tidak boleh kosong.",
+    ),
+    ("report.path_error_ext", "Nama file harus berakhiran .zip."),
+    (
+        "report.path_error_parent",
+        "Folder induk tidak ditemukan: {path}",
+    ),
+    (
+        "report.path_error_exists",
+        "File sudah ada. Pilih nama lain agar tidak menimpa laporan lama.",
+    ),
+    ("report.primary", "Buat laporan"),
+    ("report.success", "Laporan dibuat: {path} ({size} KB)"),
+    ("report.failed", "Gagal membuat laporan"),
+    (
+        "report.doctor_missing",
+        "(Doctor belum dijalankan saat laporan dibuat.)",
+    ),
+    ("report.saved_title", "Laporan terakhir"),
+    ("settings.monitor_section", "Pemantauan"),
+    ("settings.interval", "Interval refresh"),
+    (
+        "settings.interval_help",
+        "Seberapa sering data lokal disegarkan (5–60 detik). Doctor tidak berjalan otomatis setiap interval.",
+    ),
+    ("settings.seconds", "{value} detik"),
+    ("settings.opencode_section", "OpenCode"),
+    ("settings.wrapper", "Path wrapper OpenCode"),
+    (
+        "settings.wrapper_help",
+        "Gunakan wrapper publik ~/.local/bin/opencode, bukan binary asli di ~/.opencode/bin.",
+    ),
+    ("settings.workdir", "Direktori kerja"),
+    (
+        "settings.workdir_help",
+        "Folder kerja saat OpenCode dibuka.",
+    ),
+    ("settings.terminal", "Terminal"),
+    (
+        "settings.terminal_help",
+        "Kosongkan untuk deteksi otomatis lewat xdg-terminal-exec. Terminal dikenal: gnome-terminal, konsole, xfce4-terminal, kitty, alacritty, wezterm, foot, xterm.",
+    ),
+    (
+        "settings.terminal_placeholder",
+        "Otomatis (xdg-terminal-exec)",
+    ),
+    ("settings.appearance_section", "Tampilan"),
+    ("settings.theme", "Tema"),
+    ("settings.theme_system", "Ikuti sistem"),
+    ("settings.theme_dark", "Gelap"),
+    ("settings.theme_light", "Terang"),
+    ("settings.animations", "Animasi antarmuka"),
+    ("settings.animations_help", "Matikan transisi non-esensial."),
+    ("settings.behavior_section", "Notifikasi & startup"),
+    ("settings.notify", "Notifikasi kritis"),
+    (
+        "settings.notify_help",
+        "Tampilkan notifikasi desktop hanya saat status berubah menjadi Bermasalah.",
+    ),
+    ("settings.start_hidden", "Mulai tersembunyi di tray"),
+    (
+        "settings.start_hidden_help",
+        "Flag --hidden dipakai saat aplikasi dijalankan otomatis. Diabaikan jika host tray tidak tersedia.",
+    ),
+    ("settings.autostart", "Jalankan saat login"),
+    (
+        "settings.autostart_help",
+        "Membuat file XDG autostart di ~/.config/autostart.",
+    ),
+    ("settings.language_section", "Bahasa"),
+    ("settings.language", "Bahasa antarmuka"),
+    ("settings.lang_auto", "Otomatis"),
+    ("settings.lang_id", "Indonesia"),
+    ("settings.lang_en", "English"),
+    ("settings.save", "Simpan"),
+    ("settings.saved", "Pengaturan disimpan."),
+    ("settings.no_changes", "Belum ada perubahan untuk disimpan."),
+    (
+        "settings.fix_errors",
+        "Perbaiki isian yang ditandai sebelum menyimpan.",
+    ),
+    (
+        "settings.autostart_failed",
+        "Pengaturan tersimpan, tetapi autostart gagal diperbarui: {error}",
+    ),
+    (
+        "settings.save_failed",
+        "Gagal menyimpan konfigurasi: {error}",
+    ),
+    ("settings.err_interval", "Interval harus 5–60 detik."),
+    (
+        "settings.err_wrapper",
+        "Wrapper OpenCode tidak ditemukan atau tidak dapat dieksekusi.",
+    ),
+    (
+        "settings.err_wrapper_empty",
+        "Path wrapper OpenCode tidak boleh kosong.",
+    ),
+    ("settings.err_workdir", "Direktori kerja tidak ditemukan."),
+    (
+        "settings.err_terminal_missing",
+        "Terminal tidak ditemukan di PATH.",
+    ),
+    (
+        "settings.err_terminal_unsupported",
+        "Terminal tidak didukung. Gunakan xdg-terminal-exec atau terminal yang dikenal.",
+    ),
+    (
+        "settings.warn_wrapper_original",
+        "Path ini adalah binary asli OpenCode. Saat disimpan, aplikasi memakai wrapper publik ~/.local/bin/opencode.",
+    ),
+    (
+        "settings.warn_wrapper_fallback",
+        "Wrapper yang dikonfigurasi tidak ditemukan. Aplikasi memakai perintah opencode dari PATH.",
+    ),
+    ("modal.hop.title", "Ambil IP baru?"),
+    (
+        "modal.hop.body",
+        "Aplikasi akan menghapus registrasi WARP saat ini dan mendaftar ulang untuk mendapatkan alamat /64 baru. Keeper dihentikan sementara lalu dipulihkan. Dialog Polkit akan muncul untuk meminta izin root.",
+    ),
+    ("modal.hop.confirm", "Ambil IP baru"),
+    (
+        "modal.hop.note",
+        "Proses biasanya selesai di bawah satu menit, tetapi bisa lebih lama saat jaringan lambat.",
+    ),
+    ("modal.repair.title", "Perbaiki semua?"),
+    (
+        "modal.repair.body",
+        "Aplikasi akan menjalankan doctor, merestart service yang mati (keeper atau guard) bila perlu, menyambungkan ulang WARP bila tunnel bermasalah, lalu menjalankan doctor lagi. Dialog Polkit dapat muncul untuk restart keeper.",
+    ),
+    ("modal.repair.confirm", "Perbaiki semua"),
+    (
+        "modal.repair.note",
+        "Tindakan ini dapat memutus koneksi WARP sesaat.",
+    ),
+    ("modal.keeper.title", "Restart keeper?"),
+    (
+        "modal.keeper.body",
+        "Service keeper root akan direstart. Tunnel WARP dapat terputus sesaat. Dialog Polkit akan muncul untuk meminta izin root.",
+    ),
+    ("modal.keeper.confirm", "Restart keeper"),
+    (
+        "modal.keeper.note",
+        "Jika keeper mati, koneksi internet perangkat dapat terganggu sampai keeper aktif kembali.",
+    ),
+    ("modal.guard.title", "Restart guard?"),
+    (
+        "modal.guard.body",
+        "Service guard pengguna akan direstart. Pemantauan kuota berhenti sesaat lalu dilanjutkan.",
+    ),
+    ("modal.guard.confirm", "Restart guard"),
+    (
+        "modal.guard.note",
+        "Rotasi IP otomatis berhenti sementara selama guard direstart.",
+    ),
+    ("modal.warp.title", "Reconnect WARP?"),
+    (
+        "modal.warp.body",
+        "Aplikasi menjalankan warp-cli connect. Registrasi tidak dihapus dan IP tidak berubah.",
+    ),
+    ("modal.warp.confirm", "Reconnect WARP"),
+    (
+        "modal.warp.note",
+        "Bila perintah gagal, WARP tetap seperti sebelum tindakan.",
+    ),
+    ("modal.quit.title", "Keluar dari openhop Control Center?"),
+    (
+        "modal.quit.body",
+        "Jendela dan tray akan ditutup. Service openhop tetap berjalan di latar belakang.",
+    ),
+    ("modal.quit.confirm", "Keluar"),
+    (
+        "modal.quit.note",
+        "Operasi yang sedang berjalan dapat tertunda atau dibatalkan.",
+    ),
+    ("tray.tooltip", "openhop Control Center — {status}"),
+    ("tray.show", "Buka"),
+    ("tray.new_ip", "Ambil IP baru"),
+    ("tray.repair", "Perbaiki semua"),
+    ("tray.quit", "Keluar"),
+    ("banner.op_failed", "Operasi gagal: {op}"),
+    ("banner.op_timeout", "Waktu habis: {op}"),
+    ("banner.op_canceled", "Dibatalkan: {op}"),
+    (
+        "banner.root_hint",
+        "Jika dialog Polkit dibatalkan atau gagal, jalankan perintah manual berikut di terminal:",
+    ),
+    ("banner.doctor_failed", "Doctor gagal dijalankan"),
+    ("banner.report_failed", "Gagal membuat laporan"),
+    ("banner.launch_failed", "Gagal membuka OpenCode"),
+    ("banner.manual_command", "Perintah manual"),
+    ("toast.hop_success", "IP baru berhasil diambil."),
+    (
+        "toast.repair_success",
+        "Perbaikan selesai. Semua pemeriksaan lulus.",
+    ),
+    (
+        "toast.repair_partial",
+        "Perbaikan selesai, tetapi masih ada temuan.",
+    ),
+    ("toast.keeper_success", "Keeper berhasil direstart."),
+    ("toast.guard_success", "Guard berhasil direstart."),
+    ("toast.warp_success", "WARP berhasil disambungkan ulang."),
+    ("toast.doctor_success", "Doctor selesai dijalankan."),
+    ("toast.logs_success", "Log diperbarui."),
+    ("toast.report_success", "Laporan berhasil dibuat."),
+    ("toast.opencode_opened", "OpenCode dibuka di terminal."),
+    ("ranking.title", "Ranking tidak tersedia di Linux"),
+    (
+        "ranking.body",
+        "openhop untuk Linux tidak memiliki endpoint resmi untuk ranking, dan aplikasi ini tidak membuat permintaan jaringan. Tidak ada data peringkat yang ditampilkan.",
+    ),
+    ("ranking.point_account", "Peringkat akun dan kredit kuota"),
+    ("ranking.point_online", "Statistik global pengguna openhop"),
+    ("ranking.point_clean", "Daftar clean endpoint"),
+    ("ranking.unavailable", "Tidak tersedia"),
+    ("health.issue_guard_state", "Data guard tidak terbaca"),
+    (
+        "health.issue_service_inactive",
+        "Layanan {service} tidak aktif",
+    ),
+    ("health.issue_warp_down", "WARP tidak tersambung"),
+    ("health.issue_no_egress", "IP egress belum terbaca"),
+    ("health.issue_hop_failed", "Hop terakhir bermasalah"),
+    ("health.issue_hops_failed", "{count} hop gagal"),
+    ("health.issue_backoff", "Backoff sampai {until}"),
+    ("health.issue_proxy_down", "Proxy lokal tidak mendengarkan"),
+    ("health.issue_tor_down", "Tor belum berjalan"),
+    (
+        "health.issue_tor_down_detail",
+        "Port 9050 (tor.service) tidak menjawab.",
+    ),
+    ("health.issue_tor_not_installed", "Tor belum terpasang"),
+    (
+        "health.issue_tor_install_detail",
+        "Pasang paket tor (sudo apt install tor).",
+    ),
+    ("health.issue_custom_invalid", "Proxy kustom belum siap"),
+    (
+        "health.issue_custom_detail",
+        "Buka Advanced → Jenis koneksi → Proxy kustom.",
+    ),
+    ("op.start_keeper", "Mulai keeper"),
+    ("op.stop_keeper", "Hentikan keeper"),
+    ("op.start_guard", "Mulai guard"),
+    ("op.stop_guard", "Hentikan guard"),
+    ("op.start_tor", "Mulai Tor"),
+    ("op.stop_tor", "Hentikan Tor"),
+    ("step.start_keeper", "menjalankan keeper"),
+    ("step.stop_keeper", "menghentikan keeper"),
+    ("step.start_guard", "menjalankan guard"),
+    ("step.stop_guard", "menghentikan guard"),
+    ("step.start_tor", "menjalankan Tor"),
+    ("step.stop_tor", "menghentikan Tor"),
+    ("view.simple", "SIMPLE"),
+    ("view.simple_tip", "Tampilan sederhana (Ctrl+1)"),
+    ("view.advanced", "ADVANCED"),
+    ("view.advanced_tip", "Tampilan lanjutan (Ctrl+2)"),
+    ("view.ranking", "RANKING"),
+    ("view.ranking_tip", "Tentang ranking (Ctrl+3)"),
+    ("header.report", "Laporkan masalah"),
+    ("header.report_tip", "Buat laporan diagnostik lokal"),
+    ("header.not_installed_tip", "openhop belum terpasang"),
+    ("common.close_tip", "Tutup (Esc)"),
+    (
+        "footer.hint",
+        "Arahkan kursor ke elemen untuk melihat fungsinya.",
+    ),
+    (
+        "footer.credit",
+        "openhop.cfd · berdasarkan karya asli Avatar (ShadowySphinx)",
+    ),
+    ("status.checking", "Memeriksa…"),
+    ("status.warp_pc", "Terlindungi · WARP (seluruh PC)"),
+    (
+        "status.warp_opencode",
+        "Terlindungi · WARP (hanya OpenCode)",
+    ),
+    ("status.tor", "Terlindungi · Tor"),
+    ("status.custom", "Terlindungi · Proxy kustom ({proxy})"),
+    ("simple.kicker", "STATUS OPENCODE"),
+    ("simple.title_healthy", "Semua berjalan"),
+    ("simple.title_warning", "Perlu perhatian"),
+    ("simple.title_critical", "Ada yang perlu diperbaiki"),
+    ("simple.title_loading", "Memeriksa pengaturan…"),
+    (
+        "simple.sub_healthy_warp",
+        "Keeper, guard, WARP, dan egress lulus semua pemeriksaan.",
+    ),
+    (
+        "simple.sub_healthy_tor",
+        "OpenCode memakai Tor lewat proxy lokal 127.0.0.1:41987.",
+    ),
+    (
+        "simple.sub_healthy_custom",
+        "OpenCode memakai {label} lewat proxy lokal 127.0.0.1:41987.",
+    ),
+    ("issue.warn", "PERINGATAN"),
+    ("issue.fail", "GAGAL"),
+    ("simple.fact_connection", "Connection"),
+    ("simple.fact_ip", "IP Anda"),
+    ("simple.fact_new_ip", "IP baru berhasil"),
+    ("simple.fact_works", "Karya Anda"),
+    ("simple.works_value", "{chats} chat · {projects} proyek"),
+    ("simple.open_sub", "Membuka terminal dengan openhop"),
+    ("simple.new_ip_warp_sub", "Sekitar 12 dtk · chat tetap aman"),
+    (
+        "simple.new_ip_tor_sub",
+        "Sirkuit Tor baru · chat tetap aman",
+    ),
+    ("simple.new_ip_custom_sub", "Proxy berikutnya di daftar"),
+    ("simple.repair_sub", "Memeriksa lalu memperbaiki yang gagal"),
+    (
+        "simple.more_link",
+        "Itu yang utama. Tampilkan jenis koneksi, log, dan alat perbaikan →",
+    ),
+    ("token.kicker", "PEMAKAIAN TOKEN"),
+    (
+        "token.subtitle",
+        "Semua chat OpenCode di PC ini, termasuk chat bantuan yang dijalankan sendiri.",
+    ),
+    ("token.meta", "Reasoning {reasoning} · Est. biaya ${cost}"),
+    ("token.total", "Total token"),
+    ("token.io", "Input / output"),
+    ("token.cache", "Cache baca / tulis"),
+    ("token.chats", "Chat / proyek"),
+    ("protect.title", "PERLINDUNGAN"),
+    ("protect.keeper", "Perlindungan latar"),
+    (
+        "protect.keeper_sub",
+        "Menjaga OpenCode tetap tersambung walau jendela ini ditutup.",
+    ),
+    ("protect.guard", "Rotasi otomatis saat limit"),
+    (
+        "protect.guard_sub",
+        "Mengambil IP baru sendiri saat batas gratis tercapai.",
+    ),
+    (
+        "protect.non_warp_note",
+        "Hanya untuk WARP. Di mode ini pakai Ambil IP baru.",
+    ),
+    (
+        "protect.keeper_on_tip",
+        "Hentikan perlindungan latar (perlu konfirmasi)",
+    ),
+    ("protect.keeper_off_tip", "Mulai perlindungan latar"),
+    (
+        "protect.guard_on_tip",
+        "Hentikan rotasi otomatis (perlu konfirmasi)",
+    ),
+    ("protect.guard_off_tip", "Mulai rotasi otomatis"),
+    ("adv.activity_title", "AKTIVITAS"),
+    ("adv.connection_title", "JENIS KONEKSI"),
+    ("adv.repair_title", "ALAT PERBAIKAN"),
+    ("adv.settings_title", "Aplikasi openhop"),
+    ("activity.tab_errors", "Kesalahan"),
+    ("activity.tab_errors_count", "Kesalahan ({count})"),
+    ("activity.tab_guard", "Log guard"),
+    ("activity.tab_opencode", "Log OpenCode"),
+    ("activity.tab_used_ips", "IP terpakai"),
+    ("activity.tab_used_ips_count", "IP terpakai ({count})"),
+    (
+        "activity.errors_empty",
+        "Tidak ada baris kesalahan di kedua log.",
+    ),
+    ("activity.copy_all", "Salin semua"),
+    (
+        "activity.used_ips_empty",
+        "Belum ada alamat IP yang tercatat di guard.",
+    ),
+    ("activity.used_ips_count", "{count} alamat IP terpakai"),
+    ("logs.reload", "Muat ulang"),
+    ("conn.mode_warp", "WARP"),
+    ("conn.mode_tor", "Tor"),
+    ("conn.mode_custom", "Proxy kustom"),
+    ("conn.tab_warp", "Cloudflare WARP"),
+    ("conn.tab_tor", "Tor"),
+    ("conn.tab_custom", "Proxy kustom"),
+    ("conn.mode_fact", "Mode"),
+    (
+        "conn.desc_warp",
+        "OpenCode memakai WARP di 127.0.0.1:40000 lewat proxy lokal 127.0.0.1:41987.",
+    ),
+    (
+        "conn.desc_tor",
+        "OpenCode memakai Tor (tor.service) di 127.0.0.1:9050 lewat proxy lokal 127.0.0.1:41987.",
+    ),
+    (
+        "conn.desc_custom",
+        "OpenCode memakai proxy kustom pilihan Anda lewat proxy lokal 127.0.0.1:41987.",
+    ),
+    ("conn.scope_note", "Cakupan: {scope}."),
+    ("conn.scope_opencode", "hanya OpenCode"),
+    ("conn.scope_pc", "seluruh PC"),
+    ("conn.custom_none", "proxy kustom"),
+    (
+        "conn.tor_running",
+        "Tor berjalan di 127.0.0.1:9050 (tor.service)",
+    ),
+    (
+        "conn.tor_stopped",
+        "Tor tidak berjalan (port 9050 tertutup)",
+    ),
+    ("conn.tor_missing", "Tor belum terpasang"),
+    ("conn.tor_connecting", "Menyambung ke jaringan Tor…"),
+    ("conn.tor_new_ip", "Minta IP Tor baru"),
+    ("conn.tor_new_ip_tip_disabled", "Mulai Tor dulu"),
+    (
+        "conn.tor_start_tip_disabled",
+        "Tor belum terpasang. Pasang paket tor (sudo apt install tor).",
+    ),
+    ("conn.tor_start_running_tip", "Tor sudah berjalan."),
+    ("conn.tor_stop_stopped_tip", "Tor tidak berjalan."),
+    (
+        "conn.tor_note",
+        "Tor hanya dipakai selama aplikasi ini berjalan. Jika aplikasi ditutup, OpenCode memakai WARP kembali. Layanan tor.service tetap berjalan di latar sampai Anda menekan Hentikan Tor.",
+    ),
+    ("conn.custom_type", "Tipe proxy"),
+    ("conn.type_socks5", "SOCKS5"),
+    ("conn.type_http", "HTTP"),
+    ("conn.custom_list_label", "Daftar proxy"),
+    (
+        "conn.custom_placeholder",
+        "host:port\nhost:port:user:password\nuser:password@host:port\nsocks5://host:port",
+    ),
+    ("conn.custom_apply", "Pakai daftar ini"),
+    ("conn.custom_import", "Impor daftar (.txt)"),
+    ("conn.custom_import_path_label", "Path file daftar proxy"),
+    ("conn.custom_import_confirm", "Impor"),
+    ("conn.custom_import_cancel", "Batal"),
+    ("conn.custom_next", "Proxy berikutnya"),
+    (
+        "conn.custom_next_disabled",
+        "Butuh mode Proxy kustom dan minimal dua proxy.",
+    ),
+    (
+        "conn.custom_error_empty",
+        "Tidak ada proxy yang valid di daftar.",
+    ),
+    ("conn.custom_error_read", "File tidak dapat dibaca: {error}"),
+    (
+        "conn.custom_error_empty_file",
+        "Tidak ada proxy yang valid di file itu.",
+    ),
+    (
+        "conn.custom_status",
+        "{count} proxy dalam daftar · memakai {proxy} (#{index}/{count})",
+    ),
+    ("conn.custom_status_count", "{count} proxy dalam daftar"),
+    ("conn.custom_status_empty", "Daftar kosong"),
+    (
+        "conn.custom_note",
+        "Daftar disimpan di config.toml dengan izin 0600. Password proxy tidak ditulis ke log atau laporan.",
+    ),
+    ("conn.fact_mode", "Mode aktif"),
+    ("conn.fact_path", "Jalur OpenCode"),
+    ("conn.fact_egress", "IP egress"),
+    ("conn.fact_rotations", "Jumlah rotasi"),
+    ("repair.action_all", "Perbaiki semua"),
+    ("repair.action_new_ip", "Ambil IP baru"),
+    ("repair.action_keeper", "Mulai ulang keeper"),
+    ("repair.action_guard", "Mulai ulang guard"),
+    ("repair.action_warp", "Sambung ulang WARP"),
+    ("repair.action_doctor", "Jalankan doctor"),
+    ("repair.all_desc", "Memeriksa lalu memperbaiki yang gagal."),
+    (
+        "repair.new_ip_desc_warp",
+        "Menghapus registrasi WARP lalu mendaftar ulang untuk alamat /64 baru.",
+    ),
+    (
+        "repair.new_ip_desc_tor",
+        "Memutar kredensial SOCKS dan menutup tunnel Tor yang aktif.",
+    ),
+    (
+        "repair.new_ip_desc_custom",
+        "Beralih ke proxy berikutnya di daftar lalu menutup tunnel aktif.",
+    ),
+    (
+        "settings.autostart_hidden_help",
+        "Aktifkan keduanya agar mode terakhir langsung jalan setelah login tanpa membuka jendela.",
+    ),
+    (
+        "report.file_egress",
+        "Mode koneksi, proxy lokal, status Tor, dan daftar proxy kustom",
+    ),
+    (
+        "banner.custom_reset",
+        "Mode proxy kustom dikembalikan ke WARP",
+    ),
+    (
+        "banner.custom_reset_hint",
+        "Daftar proxy kustom kosong atau tidak valid. Buka Advanced → Jenis koneksi → Proxy kustom untuk mengisi ulang.",
+    ),
+    ("banner.tray_unavailable_title", "Tray tidak tersedia"),
+    (
+        "banner.tray_unavailable_body",
+        "Jendela tetap ditampilkan karena host tray tidak ditemukan.",
+    ),
+    (
+        "banner.config_save_failed",
+        "Gagal menyimpan konfigurasi koneksi",
+    ),
+    ("banner.state_save_failed", "Gagal menyimpan state rotasi"),
+    (
+        "banner.tor_not_running",
+        "Tor belum berjalan. Mulai Tor dulu.",
+    ),
+    ("toast.mode_switched", "Mode koneksi: {mode}"),
+    (
+        "toast.custom_saved",
+        "Proxy disimpan. Periksa chat OpenCode.",
+    ),
+    (
+        "toast.custom_imported",
+        "{count} proxy diimpor. OpenCode sekarang memakai daftar ini.",
+    ),
+    (
+        "toast.tor_rotated",
+        "Sirkuit Tor baru diminta. Kirim ulang pesan yang terhenti.",
+    ),
+    (
+        "toast.custom_single",
+        "Hanya ada satu proxy ({proxy}). Tambahkan lebih banyak untuk berganti.",
+    ),
+    (
+        "toast.custom_next",
+        "Beralih ke proxy #{index}/{count}: {proxy}",
+    ),
+    ("toast.keeper_started", "Perlindungan latar dimulai."),
+    ("toast.keeper_stopped", "Perlindungan latar dihentikan."),
+    ("toast.guard_started", "Rotasi otomatis dimulai."),
+    ("toast.guard_stopped", "Rotasi otomatis dihentikan."),
+    ("toast.tor_started", "Tor berhasil dimulai."),
+    ("toast.tor_stopped", "Tor dihentikan."),
+    ("modal.stop_keeper.title", "Hentikan perlindungan latar?"),
+    (
+        "modal.stop_keeper.body",
+        "Service keeper akan dihentikan. Tanpa keeper, koneksi OpenCode dan kill-switch tidak dijaga sampai Anda menyalakannya kembali.",
+    ),
+    ("modal.stop_keeper.confirm", "Hentikan keeper"),
+    (
+        "modal.stop_keeper.note",
+        "Dialog Polkit akan muncul untuk meminta izin root. Lalu lintas WARP di perangkat dapat terputus.",
+    ),
+    ("modal.stop_guard.title", "Hentikan rotasi otomatis?"),
+    (
+        "modal.stop_guard.body",
+        "Service guard pengguna akan dihentikan. Rotasi otomatis saat limit gratis berhenti sampai Anda menyalakannya kembali.",
+    ),
+    ("modal.stop_guard.confirm", "Hentikan guard"),
+    (
+        "modal.stop_guard.note",
+        "Keeper tetap berjalan; hanya rotasi otomatis yang berhenti.",
+    ),
+    ("modal.stop_tor.title", "Hentikan Tor?"),
+    (
+        "modal.stop_tor.body",
+        "Layanan tor.service akan dihentikan. Dalam mode Tor, koneksi OpenCode gagal tertutup sampai Tor dinyalakan lagi.",
+    ),
+    ("modal.stop_tor.confirm", "Hentikan Tor"),
+    (
+        "modal.stop_tor.note",
+        "Dialog Polkit akan muncul untuk meminta izin root. Tor Browser tidak terpengaruh.",
+    ),
+];
+
+const EN: &[(&str, &str)] = &[
+    ("app.name", "openhop"),
+    ("app.subtitle", "Control Center"),
+    ("nav.group_monitor", "MONITOR"),
+    ("nav.group_care", "MAINTAIN"),
+    ("nav.group_app", "APPLICATION"),
+    ("nav.dashboard", "Dashboard"),
+    ("nav.connection", "Connection"),
+    ("nav.logs", "Logs"),
+    ("nav.repair", "Repair"),
+    ("nav.report", "Report"),
+    ("nav.settings", "Settings"),
+    ("nav.ranking", "Ranking"),
+    ("health.healthy", "Healthy"),
+    ("health.warning", "Needs attention"),
+    ("health.critical", "Critical"),
+    ("health.unknown", "Loading"),
+    ("header.refresh", "Refresh"),
+    (
+        "header.refresh_tip",
+        "Reload data and run doctor (Ctrl+R or F5)",
+    ),
+    ("header.refreshing", "Refreshing…"),
+    ("common.copy", "Copy"),
+    ("common.copied", "Copied"),
+    ("common.close", "Close"),
+    ("common.quit_full", "Quit completely"),
+    ("common.detail", "Technical details"),
+    ("common.hide_detail", "Hide details"),
+    ("common.cancel", "Cancel"),
+    ("common.retry", "Try again"),
+    ("common.not_available", "Not available"),
+    ("common.unknown", "Unknown"),
+    ("common.auto", "Automatic"),
+    ("common.manual_copy", "Copy command"),
+    ("common.copy_detail", "Copy details"),
+    ("service.active", "Active"),
+    ("service.inactive", "Inactive"),
+    ("service.failed", "Failed"),
+    ("service.unknown", "Unknown"),
+    ("doctor.section", "Last check"),
+    ("doctor.summary", "{passed} of {total} checks passed"),
+    ("doctor.running", "Doctor is running…"),
+    (
+        "doctor.never",
+        "Doctor has not run yet. Press Refresh to check.",
+    ),
+    (
+        "doctor.error_timeout",
+        "Doctor exceeded the 120 second limit.",
+    ),
+    ("doctor.error_canceled", "Doctor was canceled."),
+    (
+        "doctor.error_spawn",
+        "Doctor could not be started: {detail}",
+    ),
+    ("doctor.error_failed", "Doctor failed: {detail}"),
+    ("doctor.stale", "The previous result is still shown."),
+    ("doctor.run", "Run doctor"),
+    ("doctor.no_checks", "Doctor did not return any check lines."),
+    ("doctor.updated", "Checked {time}"),
+    ("dash.summary_healthy", "All systems go"),
+    ("dash.summary_warning", "Needs attention"),
+    ("dash.summary_critical", "Critical"),
+    (
+        "dash.desc_healthy",
+        "Keeper, guard, WARP, and egress passed all checks.",
+    ),
+    (
+        "dash.desc_warning",
+        "Something needs a look. See the check details below.",
+    ),
+    (
+        "dash.desc_critical",
+        "There is an active problem. Run Repair all or inspect the details.",
+    ),
+    ("dash.active_ip", "Active IP"),
+    ("dash.no_ip", "No active IP yet"),
+    ("dash.copy_ip", "Copy IP"),
+    ("dash.open_opencode", "Open OpenCode"),
+    ("dash.new_ip", "New IP"),
+    ("dash.repair_all", "Repair all"),
+    ("dash.stat_hops", "Total hops"),
+    ("dash.stat_failed", "Failed hops"),
+    ("dash.stat_used", "Used addresses"),
+    ("dash.stat_last", "Last hop"),
+    ("dash.backoff_note", "Backoff active until {time}"),
+    ("dash.state_error", "State data unavailable: {reason}"),
+    ("dash.updated", "Updated {time}"),
+    ("dash.check_ok", "passed"),
+    ("not_installed.title", "openhop is not installed"),
+    (
+        "not_installed.body",
+        "No openhop data was found in your user data folder. Install openhop first, then check again.",
+    ),
+    (
+        "not_installed.command",
+        "# Install openhop following the guide at https://openhop.cfd, then restart this app.",
+    ),
+    ("not_installed.check_again", "Check again"),
+    ("op.refresh", "Refresh"),
+    ("op.run_doctor", "Run doctor"),
+    ("op.hop", "Get new IP"),
+    ("op.repair_all", "Repair all"),
+    ("op.restart_keeper", "Restart keeper"),
+    ("op.restart_guard", "Restart guard"),
+    ("op.reconnect_warp", "Reconnect WARP"),
+    ("op.refresh_logs", "Reload logs"),
+    ("op.build_report", "Create report"),
+    ("op.running", "Running {op}…"),
+    ("op.step", "Step: {step}"),
+    ("op.queued", "{count} operations queued"),
+    (
+        "op.hop_slow",
+        "Hop is still running. This can take several minutes.",
+    ),
+    ("op.cancel", "Cancel"),
+    ("op.canceling", "Canceling…"),
+    (
+        "op.hop_cancel_warn",
+        "Keeper may stay down until recovery completes.",
+    ),
+    ("step.doctor", "running doctor"),
+    ("step.snapshot", "reading status"),
+    ("step.restart_keeper", "restarting keeper"),
+    ("step.restart_guard", "restarting guard"),
+    ("step.reconnect_warp", "reconnecting WARP"),
+    ("step.hop", "rotating IP"),
+    ("step.recover_keeper", "recovering keeper"),
+    ("step.report", "building report"),
+    ("step.logs", "loading logs"),
+    ("conn.mode_title", "Connection mode"),
+    ("conn.mode_proxy", "WARP proxy"),
+    (
+        "conn.mode_proxy_desc",
+        "Apps use the local WARP proxy on port {port}. Other traffic is not routed through WARP.",
+    ),
+    ("conn.mode_tunnel", "WARP tunnel"),
+    (
+        "conn.mode_tunnel_desc",
+        "Full tunnel routes all device traffic through WARP.",
+    ),
+    ("conn.mode_unknown", "Unknown mode"),
+    ("conn.mode_unknown_desc", "WARP settings could not be read."),
+    ("conn.status_title", "Path status"),
+    ("conn.tunnel", "Tunnel"),
+    ("conn.protocol", "Protocol"),
+    ("conn.egress_ip", "Egress IP"),
+    ("conn.service_keeper", "Keeper"),
+    ("conn.service_guard", "Guard"),
+    ("conn.warp_connected", "Connected"),
+    ("conn.warp_disconnected", "Disconnected"),
+    ("conn.warp_unknown", "Unknown"),
+    ("conn.copy_ip", "Copy IP"),
+    ("conn.change_mode_title", "Mode options"),
+    (
+        "conn.change_mode_body",
+        "The mode is configured by a systemd unit and needs root. This app does not change it directly. Copy these commands into a terminal:",
+    ),
+    (
+        "conn.change_mode_cmd",
+        "sudo systemctl edit opencode-unlimited-keeper\n# Add under [Service]:\n[Service]\nEnvironment=OUC_WARP_MODE={mode}\nsudo systemctl restart opencode-unlimited-keeper",
+    ),
+    ("conn.current_badge", "Active"),
+    ("conn.proxy_option", "Proxy (port 40000)"),
+    ("conn.tunnel_option", "Full tunnel"),
+    ("conn.other_title", "Other options"),
+    ("conn.tor", "Tor"),
+    ("conn.custom_proxy", "Custom proxy"),
+    ("conn.clean_endpoint", "Clean endpoint"),
+    ("conn.unavailable_linux", "Not available on Linux"),
+    (
+        "conn.unavailable_reason",
+        "openhop scripts on Linux do not provide this option.",
+    ),
+    ("conn.new_ip", "Get new IP"),
+    ("logs.source", "Source"),
+    ("logs.guard", "Guard"),
+    ("logs.opencode", "OpenCode"),
+    ("logs.filter_label", "Log filter"),
+    ("logs.filter_placeholder", "Search log lines…"),
+    ("logs.auto_scroll", "Follow latest log"),
+    ("logs.copy", "Copy log"),
+    ("logs.refresh_tip", "Reload logs"),
+    ("logs.empty", "No log lines yet"),
+    ("logs.empty_filter", "No lines match the filter."),
+    ("logs.empty_source", "The log file has no data yet."),
+    ("logs.error", "Log cannot be read: {error}"),
+    ("logs.lines", "{filtered} of {total} lines"),
+    ("logs.errors_title", "Error history"),
+    ("logs.errors_none", "No failure lines were detected."),
+    ("repair.title", "Repair openhop"),
+    (
+        "repair.desc",
+        "Repair all runs doctor, restarts services that are down, then runs doctor again to confirm the result.",
+    ),
+    ("repair.primary", "Repair all"),
+    ("repair.flow", "Doctor → restart down services → doctor"),
+    (
+        "repair.root_note",
+        "Restart keeper and Get new IP use the system Polkit dialog. No password is requested inside this app.",
+    ),
+    ("repair.keeper_title", "Restart keeper"),
+    (
+        "repair.keeper_desc",
+        "Root service that keeps the WARP tunnel and kill-switch in place.",
+    ),
+    ("repair.guard_title", "Restart guard"),
+    (
+        "repair.guard_desc",
+        "User service that watches the quota and rotates IP automatically.",
+    ),
+    ("repair.warp_title", "Reconnect WARP"),
+    (
+        "repair.warp_desc",
+        "Reconnects the WARP client without deleting the registration.",
+    ),
+    ("repair.doctor_title", "Run doctor"),
+    (
+        "repair.doctor_desc",
+        "Checks services, tunnel, egress, and OpenCode entry without changing anything.",
+    ),
+    ("repair.btn_keeper", "Restart keeper"),
+    ("repair.btn_guard", "Restart guard"),
+    ("repair.btn_warp", "Reconnect WARP"),
+    ("repair.btn_doctor", "Run doctor"),
+    ("report.title", "Create diagnostic report"),
+    (
+        "report.desc",
+        "The report is created locally as a zip file. The app uploads nothing.",
+    ),
+    ("report.contents_title", "Report contents"),
+    (
+        "report.file_doctor",
+        "Last opencode-unlimited-doctor output",
+    ),
+    ("report.file_state", "Copy of guard/state.json"),
+    ("report.file_guard", "Last 500 lines of guard.log"),
+    ("report.file_system", "System info, status, and app version"),
+    ("report.file_app", "App version and creation time"),
+    (
+        "report.ip_warning",
+        "The report contains IP addresses and connection data. Store it safely and share only with people you trust.",
+    ),
+    ("report.path_label", "Save location"),
+    (
+        "report.path_help",
+        "The parent folder must exist. Existing files are never overwritten.",
+    ),
+    ("report.path_error_empty", "Save location cannot be empty."),
+    ("report.path_error_ext", "File name must end with .zip."),
+    (
+        "report.path_error_parent",
+        "Parent folder not found: {path}",
+    ),
+    (
+        "report.path_error_exists",
+        "The file already exists. Choose another name so older reports are not overwritten.",
+    ),
+    ("report.primary", "Create report"),
+    ("report.success", "Report created: {path} ({size} KB)"),
+    ("report.failed", "Failed to create report"),
+    (
+        "report.doctor_missing",
+        "(Doctor had not run when the report was created.)",
+    ),
+    ("report.saved_title", "Last report"),
+    ("settings.monitor_section", "Monitoring"),
+    ("settings.interval", "Refresh interval"),
+    (
+        "settings.interval_help",
+        "How often local data refreshes (5–60 seconds). Doctor does not run on every interval.",
+    ),
+    ("settings.seconds", "{value} seconds"),
+    ("settings.opencode_section", "OpenCode"),
+    ("settings.wrapper", "OpenCode wrapper path"),
+    (
+        "settings.wrapper_help",
+        "Use the public wrapper ~/.local/bin/opencode, not the real binary in ~/.opencode/bin.",
+    ),
+    ("settings.workdir", "Working directory"),
+    (
+        "settings.workdir_help",
+        "Working folder used when OpenCode opens.",
+    ),
+    ("settings.terminal", "Terminal"),
+    (
+        "settings.terminal_help",
+        "Leave empty to auto-detect via xdg-terminal-exec. Known terminals: gnome-terminal, konsole, xfce4-terminal, kitty, alacritty, wezterm, foot, xterm.",
+    ),
+    (
+        "settings.terminal_placeholder",
+        "Automatic (xdg-terminal-exec)",
+    ),
+    ("settings.appearance_section", "Appearance"),
+    ("settings.theme", "Theme"),
+    ("settings.theme_system", "Follow system"),
+    ("settings.theme_dark", "Dark"),
+    ("settings.theme_light", "Light"),
+    ("settings.animations", "Interface animations"),
+    (
+        "settings.animations_help",
+        "Turn off non-essential transitions.",
+    ),
+    ("settings.behavior_section", "Notifications & startup"),
+    ("settings.notify", "Critical notification"),
+    (
+        "settings.notify_help",
+        "Show a desktop notification only when status changes to Critical.",
+    ),
+    ("settings.start_hidden", "Start hidden in tray"),
+    (
+        "settings.start_hidden_help",
+        "The --hidden flag is used when started automatically. Ignored when no tray host is available.",
+    ),
+    ("settings.autostart", "Start at login"),
+    (
+        "settings.autostart_help",
+        "Creates an XDG autostart file in ~/.config/autostart.",
+    ),
+    ("settings.language_section", "Language"),
+    ("settings.language", "Interface language"),
+    ("settings.lang_auto", "Automatic"),
+    ("settings.lang_id", "Indonesia"),
+    ("settings.lang_en", "English"),
+    ("settings.save", "Save"),
+    ("settings.saved", "Settings saved."),
+    ("settings.no_changes", "There are no changes to save."),
+    (
+        "settings.fix_errors",
+        "Fix the marked fields before saving.",
+    ),
+    (
+        "settings.autostart_failed",
+        "Settings saved, but autostart could not be updated: {error}",
+    ),
+    (
+        "settings.save_failed",
+        "Failed to save configuration: {error}",
+    ),
+    ("settings.err_interval", "Interval must be 5–60 seconds."),
+    (
+        "settings.err_wrapper",
+        "OpenCode wrapper was not found or is not executable.",
+    ),
+    (
+        "settings.err_wrapper_empty",
+        "OpenCode wrapper path cannot be empty.",
+    ),
+    ("settings.err_workdir", "Working directory was not found."),
+    (
+        "settings.err_terminal_missing",
+        "Terminal was not found in PATH.",
+    ),
+    (
+        "settings.err_terminal_unsupported",
+        "Terminal is not supported. Use xdg-terminal-exec or a known terminal.",
+    ),
+    (
+        "settings.warn_wrapper_original",
+        "This path is the real OpenCode binary. When saved, the app uses the public wrapper ~/.local/bin/opencode.",
+    ),
+    (
+        "settings.warn_wrapper_fallback",
+        "The configured wrapper was not found. The app uses the opencode command from PATH.",
+    ),
+    ("modal.hop.title", "Get a new IP?"),
+    (
+        "modal.hop.body",
+        "The app will delete the current WARP registration and register again to get a new /64 address. Keeper is paused and then restored. The system Polkit dialog will ask for root permission.",
+    ),
+    ("modal.hop.confirm", "Get new IP"),
+    (
+        "modal.hop.note",
+        "This usually finishes in under a minute, but can take longer on a slow network.",
+    ),
+    ("modal.repair.title", "Repair all?"),
+    (
+        "modal.repair.body",
+        "The app will run doctor, restart down services (keeper or guard) as needed, reconnect WARP if the tunnel is failing, then run doctor again. The Polkit dialog may appear to restart keeper.",
+    ),
+    ("modal.repair.confirm", "Repair all"),
+    (
+        "modal.repair.note",
+        "This may briefly interrupt the WARP connection.",
+    ),
+    ("modal.keeper.title", "Restart keeper?"),
+    (
+        "modal.keeper.body",
+        "The root keeper service will restart. The WARP tunnel may drop briefly. The Polkit dialog will ask for root permission.",
+    ),
+    ("modal.keeper.confirm", "Restart keeper"),
+    (
+        "modal.keeper.note",
+        "If keeper stays down, device internet access may be disrupted until keeper is active again.",
+    ),
+    ("modal.guard.title", "Restart guard?"),
+    (
+        "modal.guard.body",
+        "The user guard service will restart. Quota monitoring pauses briefly and then resumes.",
+    ),
+    ("modal.guard.confirm", "Restart guard"),
+    (
+        "modal.guard.note",
+        "Automatic IP rotation pauses briefly while guard restarts.",
+    ),
+    ("modal.warp.title", "Reconnect WARP?"),
+    (
+        "modal.warp.body",
+        "The app runs warp-cli connect. The registration is kept and the IP does not change.",
+    ),
+    ("modal.warp.confirm", "Reconnect WARP"),
+    (
+        "modal.warp.note",
+        "If the command fails, WARP stays as it was before.",
+    ),
+    ("modal.quit.title", "Quit openhop Control Center?"),
+    (
+        "modal.quit.body",
+        "The window and tray icon will close. openhop services keep running in the background.",
+    ),
+    ("modal.quit.confirm", "Quit"),
+    (
+        "modal.quit.note",
+        "A running operation may be interrupted or canceled.",
+    ),
+    ("tray.tooltip", "openhop Control Center — {status}"),
+    ("tray.show", "Open"),
+    ("tray.new_ip", "Get new IP"),
+    ("tray.repair", "Repair all"),
+    ("tray.quit", "Quit"),
+    ("banner.op_failed", "Operation failed: {op}"),
+    ("banner.op_timeout", "Timed out: {op}"),
+    ("banner.op_canceled", "Canceled: {op}"),
+    (
+        "banner.root_hint",
+        "If the Polkit dialog was canceled or failed, run this manual command in a terminal:",
+    ),
+    ("banner.doctor_failed", "Doctor failed to run"),
+    ("banner.report_failed", "Failed to create report"),
+    ("banner.launch_failed", "Failed to open OpenCode"),
+    ("banner.manual_command", "Manual command"),
+    ("toast.hop_success", "New IP acquired."),
+    (
+        "toast.repair_success",
+        "Repair finished. All checks passed.",
+    ),
+    (
+        "toast.repair_partial",
+        "Repair finished, but some findings remain.",
+    ),
+    ("toast.keeper_success", "Keeper restarted."),
+    ("toast.guard_success", "Guard restarted."),
+    ("toast.warp_success", "WARP reconnected."),
+    ("toast.doctor_success", "Doctor finished."),
+    ("toast.logs_success", "Logs refreshed."),
+    ("toast.report_success", "Report created."),
+    ("toast.opencode_opened", "OpenCode opened in a terminal."),
+    ("ranking.title", "Ranking is not available on Linux"),
+    (
+        "ranking.body",
+        "openhop for Linux has no official ranking endpoint, and this app makes no network requests. No ranking data is shown.",
+    ),
+    ("ranking.point_account", "Account ranking and quota credits"),
+    ("ranking.point_online", "Global openhop user statistics"),
+    ("ranking.point_clean", "Clean endpoint list"),
+    ("ranking.unavailable", "Not available"),
+    ("health.issue_guard_state", "Guard data is unreadable"),
+    (
+        "health.issue_service_inactive",
+        "{service} service is not active",
+    ),
+    ("health.issue_warp_down", "WARP is not connected"),
+    ("health.issue_no_egress", "Egress IP is not available"),
+    ("health.issue_hop_failed", "The last hop had a problem"),
+    ("health.issue_hops_failed", "{count} hops failed"),
+    ("health.issue_backoff", "Backoff until {until}"),
+    ("health.issue_proxy_down", "Local proxy is not listening"),
+    ("health.issue_tor_down", "Tor is not running"),
+    (
+        "health.issue_tor_down_detail",
+        "Port 9050 (tor.service) is not answering.",
+    ),
+    ("health.issue_tor_not_installed", "Tor is not installed"),
+    (
+        "health.issue_tor_install_detail",
+        "Install the tor package (sudo apt install tor).",
+    ),
+    ("health.issue_custom_invalid", "Custom proxy is not ready"),
+    (
+        "health.issue_custom_detail",
+        "Open Advanced → Connection type → Custom proxy.",
+    ),
+    ("op.start_keeper", "Start keeper"),
+    ("op.stop_keeper", "Stop keeper"),
+    ("op.start_guard", "Start guard"),
+    ("op.stop_guard", "Stop guard"),
+    ("op.start_tor", "Start Tor"),
+    ("op.stop_tor", "Stop Tor"),
+    ("step.start_keeper", "starting keeper"),
+    ("step.stop_keeper", "stopping keeper"),
+    ("step.start_guard", "starting guard"),
+    ("step.stop_guard", "stopping guard"),
+    ("step.start_tor", "starting Tor"),
+    ("step.stop_tor", "stopping Tor"),
+    ("view.simple", "SIMPLE"),
+    ("view.simple_tip", "Simple view (Ctrl+1)"),
+    ("view.advanced", "ADVANCED"),
+    ("view.advanced_tip", "Advanced view (Ctrl+2)"),
+    ("view.ranking", "RANKING"),
+    ("view.ranking_tip", "About ranking (Ctrl+3)"),
+    ("header.report", "Report a problem"),
+    ("header.report_tip", "Create a local diagnostic report"),
+    ("header.not_installed_tip", "openhop is not installed"),
+    ("common.close_tip", "Close (Esc)"),
+    ("footer.hint", "Hover over an element to see what it does."),
+    (
+        "footer.credit",
+        "openhop.cfd · based on the original work by Avatar (ShadowySphinx)",
+    ),
+    ("status.checking", "Checking…"),
+    ("status.warp_pc", "Protected · WARP (whole PC)"),
+    ("status.warp_opencode", "Protected · WARP (OpenCode only)"),
+    ("status.tor", "Protected · Tor"),
+    ("status.custom", "Protected · Custom proxy ({proxy})"),
+    ("simple.kicker", "OPENCODE STATUS"),
+    ("simple.title_healthy", "All systems go"),
+    ("simple.title_warning", "Needs attention"),
+    ("simple.title_critical", "Something needs fixing"),
+    ("simple.title_loading", "Checking settings…"),
+    (
+        "simple.sub_healthy_warp",
+        "Keeper, guard, WARP, and egress passed all checks.",
+    ),
+    (
+        "simple.sub_healthy_tor",
+        "OpenCode uses Tor through the local proxy 127.0.0.1:41987.",
+    ),
+    (
+        "simple.sub_healthy_custom",
+        "OpenCode uses {label} through the local proxy 127.0.0.1:41987.",
+    ),
+    ("issue.warn", "WARNING"),
+    ("issue.fail", "FAILED"),
+    ("simple.fact_connection", "Connection"),
+    ("simple.fact_ip", "Your IP"),
+    ("simple.fact_new_ip", "New IP ready"),
+    ("simple.fact_works", "Your work"),
+    ("simple.works_value", "{chats} chats · {projects} projects"),
+    ("simple.open_sub", "Opens a terminal with openhop"),
+    ("simple.new_ip_warp_sub", "About 12 sec · chats stay safe"),
+    ("simple.new_ip_tor_sub", "New Tor circuit · chats stay safe"),
+    ("simple.new_ip_custom_sub", "Next proxy in the list"),
+    ("simple.repair_sub", "Checks and fixes what failed"),
+    (
+        "simple.more_link",
+        "That's the essentials. Show connection type, logs, and repair tools →",
+    ),
+    ("token.kicker", "TOKEN USAGE"),
+    (
+        "token.subtitle",
+        "All OpenCode chats on this PC, including self-run help chats.",
+    ),
+    ("token.meta", "Reasoning {reasoning} · Est. cost ${cost}"),
+    ("token.total", "Total tokens"),
+    ("token.io", "Input / output"),
+    ("token.cache", "Read / write cache"),
+    ("token.chats", "Chats / projects"),
+    ("protect.title", "PROTECTION"),
+    ("protect.keeper", "Background protection"),
+    (
+        "protect.keeper_sub",
+        "Keeps OpenCode connected even when this window is closed.",
+    ),
+    ("protect.guard", "Auto-rotate at limit"),
+    (
+        "protect.guard_sub",
+        "Gets a new IP on its own when the free limit is reached.",
+    ),
+    (
+        "protect.non_warp_note",
+        "WARP only. In this mode use Get new IP.",
+    ),
+    (
+        "protect.keeper_on_tip",
+        "Stop background protection (needs confirmation)",
+    ),
+    ("protect.keeper_off_tip", "Start background protection"),
+    (
+        "protect.guard_on_tip",
+        "Stop auto-rotation (needs confirmation)",
+    ),
+    ("protect.guard_off_tip", "Start auto-rotation"),
+    ("adv.activity_title", "ACTIVITY"),
+    ("adv.connection_title", "CONNECTION TYPE"),
+    ("adv.repair_title", "REPAIR TOOLS"),
+    ("adv.settings_title", "openhop app"),
+    ("activity.tab_errors", "Errors"),
+    ("activity.tab_errors_count", "Errors ({count})"),
+    ("activity.tab_guard", "Guard log"),
+    ("activity.tab_opencode", "OpenCode log"),
+    ("activity.tab_used_ips", "Used IPs"),
+    ("activity.tab_used_ips_count", "Used IPs ({count})"),
+    ("activity.errors_empty", "No error lines in either log."),
+    ("activity.copy_all", "Copy all"),
+    (
+        "activity.used_ips_empty",
+        "No IP addresses recorded by guard yet.",
+    ),
+    ("activity.used_ips_count", "{count} used IP addresses"),
+    ("logs.reload", "Reload"),
+    ("conn.mode_warp", "WARP"),
+    ("conn.mode_tor", "Tor"),
+    ("conn.mode_custom", "Custom proxy"),
+    ("conn.tab_warp", "Cloudflare WARP"),
+    ("conn.tab_tor", "Tor"),
+    ("conn.tab_custom", "Custom proxy"),
+    ("conn.mode_fact", "Mode"),
+    (
+        "conn.desc_warp",
+        "OpenCode uses WARP at 127.0.0.1:40000 through the local proxy 127.0.0.1:41987.",
+    ),
+    (
+        "conn.desc_tor",
+        "OpenCode uses Tor (tor.service) at 127.0.0.1:9050 through the local proxy 127.0.0.1:41987.",
+    ),
+    (
+        "conn.desc_custom",
+        "OpenCode uses your chosen custom proxy through the local proxy 127.0.0.1:41987.",
+    ),
+    ("conn.scope_note", "Scope: {scope}."),
+    ("conn.scope_opencode", "OpenCode only"),
+    ("conn.scope_pc", "whole PC"),
+    ("conn.custom_none", "custom proxy"),
+    (
+        "conn.tor_running",
+        "Tor is running at 127.0.0.1:9050 (tor.service)",
+    ),
+    ("conn.tor_stopped", "Tor is not running (port 9050 closed)"),
+    ("conn.tor_missing", "Tor is not installed"),
+    ("conn.tor_connecting", "Connecting to the Tor network…"),
+    ("conn.tor_new_ip", "Request new Tor IP"),
+    ("conn.tor_new_ip_tip_disabled", "Start Tor first"),
+    (
+        "conn.tor_start_tip_disabled",
+        "Tor is not installed. Install the tor package (sudo apt install tor).",
+    ),
+    ("conn.tor_start_running_tip", "Tor is already running."),
+    ("conn.tor_stop_stopped_tip", "Tor is not running."),
+    (
+        "conn.tor_note",
+        "Tor is only used while this app is running. If the app closes, OpenCode goes back to WARP. tor.service keeps running in the background until you press Stop Tor.",
+    ),
+    ("conn.custom_type", "Proxy type"),
+    ("conn.type_socks5", "SOCKS5"),
+    ("conn.type_http", "HTTP"),
+    ("conn.custom_list_label", "Proxy list"),
+    (
+        "conn.custom_placeholder",
+        "host:port\nhost:port:user:password\nuser:password@host:port\nsocks5://host:port",
+    ),
+    ("conn.custom_apply", "Use this list"),
+    ("conn.custom_import", "Import list (.txt)"),
+    ("conn.custom_import_path_label", "Proxy list file path"),
+    ("conn.custom_import_confirm", "Import"),
+    ("conn.custom_import_cancel", "Cancel"),
+    ("conn.custom_next", "Next proxy"),
+    (
+        "conn.custom_next_disabled",
+        "Needs Custom proxy mode and at least two proxies.",
+    ),
+    ("conn.custom_error_empty", "No valid proxies in the list."),
+    ("conn.custom_error_read", "File cannot be read: {error}"),
+    (
+        "conn.custom_error_empty_file",
+        "No valid proxies in that file.",
+    ),
+    (
+        "conn.custom_status",
+        "{count} proxies in list · using {proxy} (#{index}/{count})",
+    ),
+    ("conn.custom_status_count", "{count} proxies in list"),
+    ("conn.custom_status_empty", "List is empty"),
+    (
+        "conn.custom_note",
+        "The list is stored in config.toml with 0600 permissions. Proxy passwords are not written to logs or reports.",
+    ),
+    ("conn.fact_mode", "Active mode"),
+    ("conn.fact_path", "OpenCode path"),
+    ("conn.fact_egress", "Egress IP"),
+    ("conn.fact_rotations", "Rotation count"),
+    ("repair.action_all", "Repair all"),
+    ("repair.action_new_ip", "Get new IP"),
+    ("repair.action_keeper", "Restart keeper"),
+    ("repair.action_guard", "Restart guard"),
+    ("repair.action_warp", "Reconnect WARP"),
+    ("repair.action_doctor", "Run doctor"),
+    ("repair.all_desc", "Checks and fixes what failed."),
+    (
+        "repair.new_ip_desc_warp",
+        "Deletes the WARP registration and registers again for a new /64 address.",
+    ),
+    (
+        "repair.new_ip_desc_tor",
+        "Rotates SOCKS credentials and closes the active Tor tunnel.",
+    ),
+    (
+        "repair.new_ip_desc_custom",
+        "Switches to the next proxy in the list and closes the active tunnel.",
+    ),
+    (
+        "settings.autostart_hidden_help",
+        "Enable both so the last mode starts right after login without opening a window.",
+    ),
+    (
+        "report.file_egress",
+        "Connection mode, local proxy, Tor status, and custom proxy list",
+    ),
+    ("banner.custom_reset", "Custom proxy mode was reset to WARP"),
+    (
+        "banner.custom_reset_hint",
+        "The custom proxy list is empty or invalid. Open Advanced → Connection type → Custom proxy to fill it again.",
+    ),
+    ("banner.tray_unavailable_title", "Tray unavailable"),
+    (
+        "banner.tray_unavailable_body",
+        "The window stays visible because no tray host was found.",
+    ),
+    (
+        "banner.config_save_failed",
+        "Failed to save connection configuration",
+    ),
+    ("banner.state_save_failed", "Failed to save rotation state"),
+    (
+        "banner.tor_not_running",
+        "Tor is not running. Start Tor first.",
+    ),
+    ("toast.mode_switched", "Connection mode: {mode}"),
+    (
+        "toast.custom_saved",
+        "Proxy saved. Check your OpenCode chats.",
+    ),
+    (
+        "toast.custom_imported",
+        "{count} proxies imported. OpenCode now uses this list.",
+    ),
+    (
+        "toast.tor_rotated",
+        "New Tor circuit requested. Resend the stalled message.",
+    ),
+    (
+        "toast.custom_single",
+        "Only one proxy ({proxy}). Add more to switch.",
+    ),
+    (
+        "toast.custom_next",
+        "Switched to proxy #{index}/{count}: {proxy}",
+    ),
+    ("toast.keeper_started", "Background protection started."),
+    ("toast.keeper_stopped", "Background protection stopped."),
+    ("toast.guard_started", "Auto-rotation started."),
+    ("toast.guard_stopped", "Auto-rotation stopped."),
+    ("toast.tor_started", "Tor started."),
+    ("toast.tor_stopped", "Tor stopped."),
+    ("modal.stop_keeper.title", "Stop background protection?"),
+    (
+        "modal.stop_keeper.body",
+        "The keeper service will be stopped. Without keeper, the OpenCode connection and kill-switch are not protected until you start it again.",
+    ),
+    ("modal.stop_keeper.confirm", "Stop keeper"),
+    (
+        "modal.stop_keeper.note",
+        "The Polkit dialog will ask for root permission. WARP traffic on the device may drop.",
+    ),
+    ("modal.stop_guard.title", "Stop auto-rotation?"),
+    (
+        "modal.stop_guard.body",
+        "The user guard service will be stopped. Auto-rotation at the free limit stops until you start it again.",
+    ),
+    ("modal.stop_guard.confirm", "Stop guard"),
+    (
+        "modal.stop_guard.note",
+        "Keeper keeps running; only auto-rotation stops.",
+    ),
+    ("modal.stop_tor.title", "Stop Tor?"),
+    (
+        "modal.stop_tor.body",
+        "The tor.service service will be stopped. In Tor mode, OpenCode connections fail closed until Tor is started again.",
+    ),
+    ("modal.stop_tor.confirm", "Stop Tor"),
+    (
+        "modal.stop_tor.note",
+        "The Polkit dialog will ask for root permission. Tor Browser is not affected.",
+    ),
+];
+
+#[allow(dead_code)]
+pub fn resolve(settings: LanguageSetting) -> Language {
+    match settings {
+        LanguageSetting::Id => Language::Id,
+        LanguageSetting::En => Language::En,
+        LanguageSetting::Auto => resolve_from_env(),
+    }
+}
+
+pub fn resolve_from_env() -> Language {
+    let raw = std::env::var("LC_ALL")
+        .ok()
+        .filter(|v| !v.is_empty())
+        .or_else(|| std::env::var("LC_MESSAGES").ok().filter(|v| !v.is_empty()))
+        .or_else(|| std::env::var("LANG").ok())
+        .unwrap_or_default();
+    resolve_locale(&raw)
+}
+
+pub fn resolve_locale(locale: &str) -> Language {
+    if locale.to_ascii_lowercase().starts_with("id") {
+        Language::Id
+    } else {
+        Language::En
+    }
+}
+
+pub fn t(lang: Language, key: &str) -> &'static str {
+    let table = match lang {
+        Language::Id => ID,
+        Language::En => EN,
+    };
+    table
+        .iter()
+        .find(|(k, _)| *k == key)
+        .map(|(_, v)| *v)
+        .unwrap_or_else(|| {
+            ID.iter()
+                .find(|(k, _)| *k == key)
+                .map(|(_, v)| *v)
+                .unwrap_or("")
+        })
+}
+
+/// Ambil teks lalu ganti placeholder `{nama}` dengan nilai yang diberikan.
+pub fn tr(lang: Language, key: &str, vars: &[(&str, &str)]) -> String {
+    let mut out = t(lang, key).to_string();
+    for (name, value) in vars {
+        out = out.replace(&format!("{{{name}}}"), value);
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_indonesian_key_has_english_translation() {
+        for (key, value) in ID {
+            assert!(!value.is_empty(), "teks Indonesia kosong untuk {key}");
+            assert!(
+                EN.iter().any(|(k, v)| k == key && !v.is_empty()),
+                "terjemahan Inggris hilang untuk {key}"
+            );
+        }
+        for (key, _) in EN {
+            assert!(
+                ID.iter().any(|(k, _)| k == key),
+                "key Inggris tanpa pasangan: {key}"
+            );
+        }
+    }
+
+    #[test]
+    fn english_is_translated_except_neutral_keys() {
+        // Kunci yang memang netral, nama produk/protokol, atau label yang sama
+        // dalam bahasa Inggris dan Indonesia.
+        const NEUTRAL: &[&str] = &[
+            "app.name",
+            "app.subtitle",
+            "nav.dashboard",
+            "nav.connection",
+            "nav.logs",
+            "nav.repair",
+            "nav.report",
+            "nav.settings",
+            "nav.ranking",
+            "header.refresh",
+            "op.refresh",
+            "op.restart_keeper",
+            "op.restart_guard",
+            "op.reconnect_warp",
+            "conn.mode_proxy",
+            "conn.mode_tunnel",
+            "conn.tunnel",
+            "conn.service_keeper",
+            "conn.service_guard",
+            "conn.proxy_option",
+            "conn.tor",
+            "conn.clean_endpoint",
+            "logs.guard",
+            "logs.opencode",
+            "repair.keeper_title",
+            "repair.guard_title",
+            "repair.warp_title",
+            "repair.btn_keeper",
+            "repair.btn_guard",
+            "repair.btn_warp",
+            "settings.opencode_section",
+            "settings.terminal",
+            "settings.lang_id",
+            "settings.lang_en",
+            "modal.keeper.title",
+            "modal.keeper.confirm",
+            "modal.guard.title",
+            "modal.guard.confirm",
+            "modal.warp.title",
+            "modal.warp.confirm",
+            "tray.tooltip",
+            "view.simple",
+            "view.advanced",
+            "view.ranking",
+            "simple.fact_connection",
+            "token.io",
+            "conn.mode_warp",
+            "conn.mode_tor",
+            "conn.tab_warp",
+            "conn.tab_tor",
+            "conn.mode_fact",
+            "conn.type_socks5",
+            "conn.type_http",
+            "conn.custom_placeholder",
+        ];
+        for (key, id_text) in ID {
+            let en_text = t(Language::En, key);
+            if NEUTRAL.contains(key) {
+                assert_eq!(en_text, *id_text, "kunci netral berubah: {key}");
+            } else {
+                assert_ne!(
+                    en_text, *id_text,
+                    "terjemahan Inggris masih sama dengan Indonesia untuk {key}"
+                );
+            }
+        }
+        for key in NEUTRAL {
+            assert!(
+                ID.iter().any(|(k, _)| k == key),
+                "kunci netral tidak ada di tabel: {key}"
+            );
+        }
+    }
+
+    #[test]
+    fn placeholders_are_preserved_between_languages() {
+        for (key, id_text) in ID {
+            let en_text = t(Language::En, key);
+            let mut vars: Vec<String> = Vec::new();
+            for part in id_text.split('{').skip(1) {
+                if let Some(end) = part.find('}') {
+                    vars.push(part[..end].to_string());
+                }
+            }
+            for var in vars {
+                assert!(
+                    en_text.contains(&format!("{{{var}}}")),
+                    "placeholder {{{var}}} hilang di terjemahan {key}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn locale_detection_and_formatting() {
+        assert_eq!(resolve_locale("id_ID.UTF-8"), Language::Id);
+        assert_eq!(resolve_locale("en_US.UTF-8"), Language::En);
+        assert_eq!(resolve_locale(""), Language::En);
+        let text = tr(Language::Id, "dash.updated", &[("time", "12:40")]);
+        assert_eq!(text, "Diperbarui 12:40");
+        let text = tr(Language::En, "dash.updated", &[("time", "12:40")]);
+        assert_eq!(text, "Updated 12:40");
+        assert_eq!(t(Language::Id, "key.tidak.ada"), "");
+    }
+}
